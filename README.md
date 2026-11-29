@@ -23,4 +23,4 @@ Wpis w katalogu nie stanowi potwierdzenia przeprowadzenia eksperymentu ani opubl
 
 ## Informacje o repozytorium
 
-Repozytorium stanowi szablon struktury programów ARC. Szczegółowe informacje o konfiguracji znajdują się w [dokumentacji technicznej](TEMPLATE_SETUP.md), a warunki rozpowszechniania własnego kodu i dokumentacji szablonu w [licencji Apache-2.0](LICENSE). Zakres licencji określa [NOTICE](NOTICE); nowe materiały badawcze wymagają odrębnej decyzji.
+Repozytorium stanowi szablon struktury programów ARC. Szczegółowe informacje o konfiguracji znajdują się w [dokumentacji technicznej](TEMPLATE_SETUP.md), a warunki rozpowszechniania w [licencji](LICENSE).
