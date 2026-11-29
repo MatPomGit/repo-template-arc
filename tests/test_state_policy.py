@@ -12,7 +12,7 @@ from validate_repository import validate
 class StateTests(unittest.TestCase):
     def fixture(self,d):
         dest=Path(d)/"arc"
-        shutil.copytree(ROOT,dest,ignore=shutil.ignore_patterns(".git","site","__pycache__"))
+        shutil.copytree(ROOT,dest,ignore=shutil.ignore_patterns(".git","build","__pycache__"))
         return dest
     def changed(self,key,old,new):
         with tempfile.TemporaryDirectory() as d:

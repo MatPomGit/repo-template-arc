@@ -8,6 +8,6 @@ Zmianę rejestru dopuszczaj tylko po potwierdzeniu kanonicznego właściciela, a
 
 Research Autopilot, jeśli dostępny i uprawniony, zarządza kolejką, leasingiem i limitem WIP. Zmiany wymagają uprawnień, przeglądu technicznego i testów finalnego SHA adekwatnych do ryzyka R0–R3 z [AGENTS.md](AGENTS.md). Niezależne review może być wykonane, ale nie jest obowiązkową bramką merge. Własnej kontroli nie przedstawiaj jako niezależnej.
 
-Migracje historii, przenoszenie projektów, ujawnienie prywatnych metadanych, wydania i GitHub Pages wymagają oddzielnego zatwierdzenia i możliwości wycofania. Scalenie PR nie oznacza publikacji. Decyzje architektoniczne przechowuje [ADR](docs/adr/README.md), natomiast stan i źródła faktów pozostają w `portfolio/`, `program.json` i `RESEARCH.md`. Nie utrzymuj równoległych rejestrów.
+Migracje historii, przenoszenie projektów, ujawnienie prywatnych metadanych, wydania i GitHub Pages wymagają oddzielnego zatwierdzenia i możliwości wycofania. Scalenie PR nie oznacza publikacji. Decyzje architektoniczne przechowuje [ADR](docs/adr/README.md), natomiast stan i źródła faktów pozostają w `docs/metadata/`, `program.json` i `RESEARCH.md`. Nie utrzymuj równoległych rejestrów.
 
 Zasady ochrony danych: [SECURITY.md](SECURITY.md); zachowanie: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md); publikacja: [docs/pages.md](docs/pages.md).

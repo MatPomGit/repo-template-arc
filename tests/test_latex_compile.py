@@ -21,7 +21,7 @@ class LatexCompileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "arc"
             shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(
-                ".git", "site", "__pycache__", ".venv"))
+                ".git", "build", "__pycache__", ".venv"))
             initialize(root, programme="arc-neuro",
                        repository="MatPomGit/arc-neuro",
                        title="ARC Neuro", owner="Research Author",

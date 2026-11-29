@@ -18,7 +18,7 @@ class ArcCliLifecycleTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / "arc"
         shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(
-            ".git", "__pycache__", ".venv", "site", ".pytest_cache"))
+            ".git", "__pycache__", ".venv", "build", ".pytest_cache"))
 
     def tearDown(self):
         self.temp.cleanup()
@@ -79,12 +79,12 @@ class ArcCliLifecycleTests(unittest.TestCase):
                  "--repo-full-name", "MatPomGit/arc-ai")
         self.cli("build_public_catalog.py")
         self.cli("build_article_catalog.py")
-        catalog = self.root / "pages" / "articles.md"
+        catalog = self.root / "site" / "articles.md"
         body = catalog.read_text(encoding="utf-8")
         self.assertNotIn(NEW_ID, body)
         self.assertIn("Brak zatwierdzonych", body)
         self.cli("validate_pages.py")
-        register = json.loads((self.root / "portfolio/papers.json").read_text())
+        register = json.loads((self.root / "docs/metadata/papers.json").read_text())
         self.assertEqual(len(register["papers"]), 1)
         paper = register["papers"][0]
         self.assertEqual(paper["publication_stage"], "concept")
@@ -92,11 +92,11 @@ class ArcCliLifecycleTests(unittest.TestCase):
         self.assertFalse(paper["public_listing"])
         self.assertEqual(paper["owner"]["mode"], "local")
         self.assertIn(r"\author{}", tex.read_text(encoding="utf-8"))
-        before_registry = (self.root / "portfolio/papers.json").read_bytes()
+        before_registry = (self.root / "docs/metadata/papers.json").read_bytes()
         before_catalog = catalog.read_bytes()
         self.assertIn("ALREADY_EXISTS", self.manuscript("--apply"))
         self.cli("build_article_catalog.py")
-        self.assertEqual(before_registry, (self.root / "portfolio/papers.json").read_bytes())
+        self.assertEqual(before_registry, (self.root / "docs/metadata/papers.json").read_bytes())
         self.assertEqual(before_catalog, catalog.read_bytes())
         self.assertEqual((self.root / "VERSION").read_bytes(), original_version)
         self.assertEqual(self.cli("migrate_arc.py", "--mode", "plan").count("ALREADY_V2"), 1)
@@ -108,7 +108,7 @@ class ArcCliLifecycleTests(unittest.TestCase):
                  "--repo-visibility", "private",
                  "--repo-full-name", "MatPomGit/arc-ai")
         self.cli("build_article_catalog.py")
-        self.assertNotIn(NEW_ID, (self.root / "pages/articles.md").read_text())
+        self.assertNotIn(NEW_ID, (self.root / "site/articles.md").read_text())
         self.assertEqual(
             json.loads((self.root / "program.json").read_text())["repository_visibility"],
             "private")
@@ -130,7 +130,7 @@ class ArcCliLifecycleTests(unittest.TestCase):
 
     def test_inconsistent_v2_is_blocked_by_cli_and_never_claims_ready(self):
         self.initialize()
-        registry = self.root / "portfolio/papers.json"
+        registry = self.root / "docs/metadata/papers.json"
         source = json.loads(registry.read_text())
         source["schema_version"] = 1
         registry.write_text(json.dumps(source))
