@@ -27,7 +27,7 @@
     "docs/adr/README.md": 5000,
     "docs/adr/0001-canonical-ownership.md": 6500,
     "docs/adr/0002-publication-boundaries.md": 6500,
-    "docs/operations/runbook.md": 10000,
+    "docs/runbook.md": 10000,
     "docs/data-policy.md": 8500,
     "docs/publication-policy.md": 8500,
     "docs/submodules.md": 8500,

@@ -42,7 +42,7 @@ REQUIRED = (
     "docs/architecture/reproducibility.md", "docs/adr/README.md",
     "docs/adr/0001-canonical-ownership.md", "docs/adr/0002-publication-boundaries.md",
     "docs/security/threat-model.md", "docs/security/incident-response.md",
-    "docs/operations/runbook.md", "config/documentation-policy.json",
+    "docs/runbook.md", "config/documentation-policy.json",
     "config/pages-policy.json", "site/index.md", "site/projects.md",
     "scripts/validate_repository.py", "scripts/bootstrap.py",
     "scripts/build_public_catalog.py", "scripts/validate_pages.py",

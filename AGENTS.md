@@ -52,3 +52,6 @@ Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate
 
 ## Struktura KISS
 Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Manuskrypty, analizy, rysunki i wyniki: `manuscripts/`; schematy: `schemas/`; konfiguracja: `config/`; dokumentacja i metadane: `docs/`; testy i dane syntetyczne: `tests/`; skrypty: `scripts/`; źródła witryny: `site/`; wynik MkDocs: `build/site/` (ignorowany). Nie twórz osobnych katalogów aparatury, oprogramowania, pustych szablonów ani archiwów audytów. Dane i wyniki przechowuj przy właściwym manuskrypcie, z zachowaniem polityki poufności.
+
+## KISS: minimalna architektura i runbook
+Wybieraj najprostsze rozwiązanie spełniające rzeczywiste wymagania. Nie twórz warstw, usług, frameworków, abstrakcji, konfiguracji ani katalogów na zapas. Unikaj duplikowania kodu i metadanych. Preferuj prostą obsługę i jedną gałąź rozwojową główną; warianty platform umieszczaj w `src/`, gdy są potrzebne. Uzasadnij każdą dodatkową złożoność. Testy sprawdzają zachowanie i bezpieczeństwo, nie narzucają zbędnej struktury. Utrzymuj jeden obowiązkowy [runbook](docs/runbook.md); aktualizuj go wraz ze zmianami operacyjnymi. Nie publikuj go jako witryny.
