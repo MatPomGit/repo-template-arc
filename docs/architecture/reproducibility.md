@@ -6,4 +6,4 @@ Odtwarzanie wymaga dokładnego SHA rzeczywistego właściciela manuskryptu (ARC 
 
 Jeżeli projekt wykorzystuje submoduły, kontroluj zgodność gitlinku z rejestrem, ale nie wykonuj `submodule update --remote` w katalogu historycznego eksperymentu. Każde przemianowanie lub odtworzenie musi zachować mapę dawnych identyfikatorów i historię.
 
-Nadrzędny opis: [REPRODUCIBILITY.md](../../REPRODUCIBILITY.md); procedura: [runbook](../operations/runbook.md).
+Nadrzędny opis: [REPRODUCIBILITY.md](../../REPRODUCIBILITY.md); procedura: [runbook](../runbook.md).

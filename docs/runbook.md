@@ -9,7 +9,7 @@
 5. Przy publicznym katalogu wywołaj `python scripts/build_public_catalog.py`, `python scripts/validate_pages.py` i przejrzyj realnie wygenerowany HTML. Publikacja wymaga osobnego zatwierdzenia.
 6. Dla awarii, migracji lub rollbacku zachowaj przed zmianą kopię rejestrów, SHA i mapę dawnych URI, sprawdź statusy powiązanych projektów i nie przerywaj cudzych obliczeń.
 
-**NOT_RUN** oznacza brak testu; wynik statyczny nie jest dowodem dostępu do prywatnych repozytoriów, reprodukcji ani poprawnego renderu Pages. Źródła: [REPRODUCIBILITY.md](../../REPRODUCIBILITY.md), [submoduły](../submodules.md), [polityka Pages](../pages.md).
+**NOT_RUN** oznacza brak testu; wynik statyczny nie jest dowodem dostępu do prywatnych repozytoriów, reprodukcji ani poprawnego renderu Pages. Źródła: [REPRODUCIBILITY.md](../REPRODUCIBILITY.md), [submoduły](submodules.md), [polityka Pages](pages.md).
 
 ## Bramka ochrony gałęzi `main`
 
