@@ -33,7 +33,7 @@ REQUIRED = (
     "GOVERNANCE.md", "SUPPORT.md", "SECURITY.md", ".github/AGENT_WORKFLOW.md",
     "LICENSE", "CITATION.cff", "VERSION", "mkdocs.yml",
     "program.json",
-    "equipment/README.md", "software/README.md",
+    "docs/equipment.md", "docs/software.md",
     "docs/index.md", "docs/scientific-scope.md", "docs/publication-policy.md",
     "docs/data-policy.md", "docs/submodules.md", "docs/pages.md",
     "docs/releases.md",

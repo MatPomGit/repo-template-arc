@@ -1,5 +1,8 @@
 # Historia zmian
 
+## Unreleased
+- Uproszczono strukturę KISS: dokumentacja aparatury i oprogramowania w `docs/`, przykłady w `tests/fixtures/`, brak osobnych katalogów audytów i pustych szablonów.
+
 ## Zmiany robocze (bez wydania szablonu)
 
 - Dodano izolowany test pełnego przebiegu CLI oraz kontrolę braku niezamierzonej publikacji MSC.

@@ -19,7 +19,6 @@
   "glob_limits": {
     "docs/**/*.md": 10000,
     "docs/adr/[0-9][0-9][0-9][0-9]-*.md": 6500,
-    "reviews/*.md": 20000,
     "manuscripts/*/README.md": 10000,
     "papers/*/*/README.md": 10000
   },
