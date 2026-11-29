@@ -29,7 +29,7 @@ Mateusz Pomianek pozostaje co najmniej jednym z autorów każdego repozytorium p
 
 ## Runner i bezpieczeństwo CI
 
-Dla publicznych repozytoriów dopuszcza się GitHub-hosted runners, np. `ubuntu-latest`, do bezpiecznych, izolowanych testów struktury i rejestrów. Nie jest wymagany stały runner lokalny. W przypadku repozytoriów prywatnych najpierw ustal zasady poufności, koszty i zakres dostępu. Nigdy nie przekazuj prywatnych tokenów ani danych uczestników do PR z niezaufanych forków. `audit-live` prywatnych źródeł przeprowadza się oddzielnie, po autoryzacji; respektuj zero dodatkowych wydatków bez zgody. Zaplanowane zabezpieczenia opisuje [audyt](reviews/2026-11-19-template-audit.md).
+Dla publicznych repozytoriów dopuszcza się GitHub-hosted runners, np. `ubuntu-latest`, do bezpiecznych, izolowanych testów struktury i rejestrów. Nie jest wymagany stały runner lokalny. W przypadku repozytoriów prywatnych najpierw ustal zasady poufności, koszty i zakres dostępu. Nigdy nie przekazuj prywatnych tokenów ani danych uczestników do PR z niezaufanych forków. `audit-live` prywatnych źródeł przeprowadza się oddzielnie, po autoryzacji; respektuj zero dodatkowych wydatków bez zgody. Zabezpieczenia opisują [polityka bezpieczeństwa](SECURITY.md) oraz [procedury CI](docs/operations/ci-gates.md).
 
 ## Kontrola widoczności i CI
 

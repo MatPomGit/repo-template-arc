@@ -49,3 +49,6 @@ Korzystaj z [mapy dokumentacji](docs/documentation.md), [konfiguracji limitów](
 ## Wspólny standard dokumentacji
 
 Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate_arc_standard.py --report`. Własne nowe prace muszą spełniać wspólny kontrakt; zastane braki usuwać bez wymyślania dowodów.
+
+## Struktura KISS
+Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Manuskrypty, analizy, rysunki i wyniki: `manuscripts/`; schematy: `schemas/`; konfiguracja: `config/`; dokumentacja i metadane: `docs/`; testy i dane syntetyczne: `tests/`; skrypty: `scripts/`; źródła witryny: `site/`; wynik MkDocs: `build/site/` (ignorowany). Nie twórz osobnych katalogów aparatury, oprogramowania, pustych szablonów ani archiwów audytów. Dane i wyniki przechowuj przy właściwym manuskrypcie, z zachowaniem polityki poufności.
