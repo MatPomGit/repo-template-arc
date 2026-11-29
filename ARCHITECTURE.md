@@ -4,18 +4,19 @@
 
 ```text
 ARC (strategia, rejestry, publiczny katalog)
-  |-- areas/index.json                dziedziny/linie naukowe
-  |-- portfolio/projects.json         kanoniczne badania i ich SHA
-  |-- portfolio/papers.json           artykuły i jeden właściciel
-  |-- portfolio/dependencies.json     aparatura, dane, app/lib
+  |-- docs/metadata/areas.json                dziedziny/linie naukowe
+  |-- docs/metadata/projects.json         kanoniczne badania i ich SHA
+  |-- docs/metadata/papers.json           artykuły i jeden właściciel
+  |-- docs/metadata/dependencies.json     aparatura, dane, app/lib
   |-- manuscripts/MSC-.../             opcjonalne lokalne źródła TeX
-  |-- pages/projects.md               tylko publicznie zatwierdzone wpisy
+  |-- site/projects.md               tylko publicznie zatwierdzone wpisy
+  |-- build/site/                     wynik MkDocs (nieśledzony)
   +-- [opcjonalne git submodules]     źródła projektów, nie kopie
           |-- msc-*                  nauka i strony badań
           +-- starsze repo           migracja kontrolowana
 ```
 
-**Granice publikacji:** `docs/` przechowuje dokumentację techniczną, bezpieczeństwa i decyzji architektonicznych; nigdy nie jest źródłem Pages. `pages/` zawiera wyłącznie przeglądnięte materiały dla odbiorców, z jawną listą dopuszczenia. [Architektura szczegółowa](docs/architecture/README.md), [ADR](docs/adr/README.md) i [model zagrożeń](docs/security/threat-model.md) nie są automatycznie publiczne.
+**Granice publikacji:** `docs/` przechowuje dokumentację techniczną, bezpieczeństwa i decyzji architektonicznych; nigdy nie jest źródłem Pages. `site/` zawiera wyłącznie przeglądnięte materiały dla odbiorców, z jawną listą dopuszczenia. [Architektura szczegółowa](docs/architecture/README.md), [ADR](docs/adr/README.md) i [model zagrożeń](docs/security/threat-model.md) nie są automatycznie publiczne.
 
 **Niezmiennik:** jeden globalny identyfikator MSC -> jedno kanoniczne repozytorium (`local` ARC albo `external` MSC) -> dokładnie jeden właściciel. Dla lokalnego manuskryptu nie twórz fikcyjnego `owner_project_id`. Wieloprogramowe powiązania to tagi i `related`, nie duplikaty.
 

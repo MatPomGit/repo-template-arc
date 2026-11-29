@@ -79,7 +79,7 @@ def render(root: Path) -> str:
 
 def write_catalog(root: Path) -> Path:
     root=Path(root).resolve()
-    target=root/"pages/articles.md"
+    target=root/"site/articles.md"
     policy=json.loads((root/"config/pages-policy.json").read_text(encoding="utf-8"))
     if (target.is_symlink() or not target.parent.is_dir() or
             target.parent.is_symlink() or "articles.md" not in policy.get("public_files",[])):

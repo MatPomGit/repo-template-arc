@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from _generator_io import write_batch
+from _registry_layout import registry_path
 from validate_registry_v2 import MSC, safe_path, validate_registry_v2
 from validate_repository import safe_public_page_url, validate
 
@@ -52,7 +53,7 @@ def source_files(root: Path) -> list[str]:
 def inventory(root: Path) -> dict:
     root=root.absolute()
     meta=load(root,"program.json")
-    reg=load(root,"portfolio/papers.json")
+    reg=load(root,registry_path(root, "papers").relative_to(root).as_posix())
     paths=source_files(root)
     return {"schema_version":meta.get("schema_version"),
             "programme":meta.get("programme"),
@@ -63,10 +64,10 @@ def inventory(root: Path) -> dict:
 def _convert(root: Path, repository: str, mapping: dict):
     """Derive v2 content without modifying the target."""
     meta=load(root,"program.json")
-    projects=load(root,"portfolio/projects.json")
-    papers=load(root,"portfolio/papers.json")
-    deps=load(root,"portfolio/dependencies.json")
-    areas=load(root,"areas/index.json")
+    projects=load(root,registry_path(root, "projects").relative_to(root).as_posix())
+    papers=load(root,registry_path(root, "papers").relative_to(root).as_posix())
+    deps=load(root,registry_path(root, "dependencies").relative_to(root).as_posix())
+    areas=load(root,registry_path(root, "areas").relative_to(root).as_posix())
     problems=[]
     if meta.get("schema_version")!=1:
         raise ValueError("Migration requires schema_version 1")
@@ -246,9 +247,9 @@ def _convert(root: Path, repository: str, mapping: dict):
         state=state.replace("phase: scaffold","phase: planned",1)
     payload={
         root/"program.json":json.dumps(meta2,ensure_ascii=False,indent=2)+"\n",
-        root/"portfolio/projects.json":json.dumps(projects2,ensure_ascii=False,indent=2)+"\n",
-        root/"portfolio/papers.json":json.dumps(papers2,ensure_ascii=False,indent=2)+"\n",
-        root/"portfolio/dependencies.json":json.dumps(deps2,ensure_ascii=False,indent=2)+"\n",
+        registry_path(root, "projects"):json.dumps(projects2,ensure_ascii=False,indent=2)+"\n",
+        registry_path(root, "papers"):json.dumps(papers2,ensure_ascii=False,indent=2)+"\n",
+        registry_path(root, "dependencies"):json.dumps(deps2,ensure_ascii=False,indent=2)+"\n",
         root/"PROJECT_STATE.yaml":state,
     }
     return payload,sorted(set(problems)),len(sources),len(out)
@@ -316,7 +317,7 @@ def execute(root: Path,mode: str,repository: str | None=None,
     payload,blockers,files,papers=_convert(root,repository,mapping or {"schema_version":1})
     result={"status":"BLOCKED" if blockers else "READY",
             "source_count":files,"article_count":papers,
-            "files_to_update":sorted(str(path.relative_to(root)) for path in payload),
+            "files_to_update":sorted(str(path.relative_to(root).as_posix()) for path in payload),
             "blockers":blockers}
     if mode=="plan" or blockers:
         return result

@@ -7,6 +7,7 @@ import re
 from datetime import date
 from pathlib import Path
 from _generator_io import safe_target, write_batch
+from _registry_layout import registry_path
 
 MSC = re.compile(r"^MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 STUDY_TYPES = {"empirical", "simulation", "methods", "review", "theoretical"}
@@ -37,7 +38,7 @@ def create(root: Path, *, ident: str, title: str, area: str,
             or meta.get("repository_visibility") not in ("public", "private")
             or not isinstance(repository, str) or not repository.endswith("/" + meta["programme"])):
         raise ValueError("Configure ARC v2 before creating manuscripts")
-    areas = json.loads((root / "areas/index.json").read_text(encoding="utf-8")).get("lines", [])
+    areas = json.loads((registry_path(root, "areas")).read_text(encoding="utf-8")).get("lines", [])
     if area not in {x.get("id") for x in areas if isinstance(x, dict)}:
         raise ValueError("Unregistered research area")
     manuscript_root = meta.get("manuscript_root")
@@ -50,7 +51,7 @@ def create(root: Path, *, ident: str, title: str, area: str,
     files = {name: directory / name for name in ("main.tex", "study.yaml", "references.bib", "README.md", "study.md", "journal-targets.md", "CHANGELOG.md")}
     for path in files.values():
         safe_target(root, path)
-    reg_path = root / "portfolio/papers.json"
+    reg_path = registry_path(root, "papers")
     state_path = root / "PROJECT_STATE.yaml"
     register = json.loads(reg_path.read_text(encoding="utf-8"))
     if register.get("schema_version") != 2 or not isinstance(register.get("papers"), list):

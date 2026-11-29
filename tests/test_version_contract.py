@@ -37,9 +37,9 @@ class VersionContractTests(unittest.TestCase):
             state_path.write_text(state.replace("template_version: 0.1.0", "template_version: 2.0.0"), encoding="utf-8")
             from scripts.migrate_arc import execute
             tracked = [
-                "program.json", "PROJECT_STATE.yaml", "areas/index.json",
-                "portfolio/projects.json", "portfolio/papers.json",
-                "portfolio/dependencies.json",
+                "program.json", "PROJECT_STATE.yaml", "docs/metadata/areas.json",
+                "docs/metadata/projects.json", "docs/metadata/papers.json",
+                "docs/metadata/dependencies.json",
             ]
             before = {name: (destination / name).read_bytes() for name in tracked}
             problems = validate(destination)
@@ -80,7 +80,7 @@ class VersionContractTests(unittest.TestCase):
             self.assertTrue(any("PROJECT_STATE mismatch: template_version" in x
                                 for x in validate(destination)))
             before = {name: (destination / name).read_bytes()
-                      for name in ("program.json", "PROJECT_STATE.yaml", "portfolio/papers.json")}
+                      for name in ("program.json", "PROJECT_STATE.yaml", "docs/metadata/papers.json")}
             for mode in ("plan", "apply"):
                 result = execute(destination, mode=mode)
                 self.assertEqual(result["status"], "BLOCKED", result)

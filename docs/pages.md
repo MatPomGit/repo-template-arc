@@ -1,14 +1,14 @@
 # GitHub Pages programu badawczego ARC
 
-**Zakres:** publiczny portal *programu badawczego*, a nie strona pojedynczej aplikacji, manuskryptu ani wewnętrzny panel zarządzania. Szablon ma status `scaffold`; obecność `pages/` nie oznacza publikacji. Szczegółowe protokoły i wyniki należą do kanonicznych źródeł: lokalnych ARC albo zewnętrznych `msc-*`, a kod aplikacji i bibliotek do `app-*` i `lib-*`.
+**Zakres:** publiczny portal *programu badawczego*, a nie strona pojedynczej aplikacji, manuskryptu ani wewnętrzny panel zarządzania. Szablon ma status `scaffold`; obecność `site/` nie oznacza publikacji. Szczegółowe protokoły i wyniki należą do kanonicznych źródeł: lokalnych ARC albo zewnętrznych `msc-*`, a kod aplikacji i bibliotek do `app-*` i `lib-*`.
 
 ## 1. Architektura i granice publikacji
 
-Źródłem witryny jest **wyłącznie `pages/`**; `docs/` zawiera dokumentację techniczną, ADR, polityki bezpieczeństwa i procedury agentów. Konfiguracja `mkdocs.yml` wymaga `docs_dir: pages` oraz `site_dir: site`. Każda publiczna strona i zasób źródłowy musi być jawnie wskazany w `config/pages-policy.json`. Kontrola obejmuje także 24 zatwierdzone zasoby motywu z SHA-256, skrypty w końcowym HTML oraz sumy i wybrane metadane obrazów. Motyw nie ładuje zewnętrznego `highlight.js`. Katalog wynikowy `site/` podlega niezależnemu audytowi `python scripts/validate_site.py --strict` po `mkdocs build --strict`.
+Źródłem witryny jest **wyłącznie `site/`**; `docs/` zawiera dokumentację techniczną, ADR, polityki bezpieczeństwa i procedury agentów. Konfiguracja `mkdocs.yml` wymaga `docs_dir: site` oraz `site_dir: build/site`. Każda publiczna strona i zasób źródłowy musi być jawnie wskazany w `config/pages-policy.json`. Kontrola obejmuje także 24 zatwierdzone zasoby motywu z SHA-256, skrypty w końcowym HTML oraz sumy i wybrane metadane obrazów. Motyw nie ładuje zewnętrznego `highlight.js`. Katalog wynikowy `build/site/` podlega niezależnemu audytowi `python scripts/validate_site.py --strict` po `mkdocs build --strict`.
 
-Nie przenoś na portal `portfolio/`, `areas/`, `program.json`, `research/`, `equipment/`, `AGENTS.md`, `.github/`, `docs/`, plików danych, logów, nazw prywatnych projektów ani raportów `audit-live`. Katalog publiczny `pages/projects.md` powstaje przez `scripts/build_public_catalog.py` wyłącznie z projektów o `visibility=public`, `public_listing=true` i zweryfikowanym publicznym URL. Generator nie powinien otwierać prywatnych repozytoriów ani kopiować ich plików. **Nawet nazwy projektów prywatnych nie mogą trafić do publicznej historii Git.**
+Nie przenoś na portal `docs/metadata/`, `program.json`, `research/`, `equipment/`, `AGENTS.md`, `.github/`, `docs/`, plików danych, logów, nazw prywatnych projektów ani raportów `audit-live`. Katalog publiczny `site/projects.md` powstaje przez `scripts/build_public_catalog.py` wyłącznie z projektów o `visibility=public`, `public_listing=true` i zweryfikowanym publicznym URL. Generator nie powinien otwierać prywatnych repozytoriów ani kopiować ich plików. **Nawet nazwy projektów prywatnych nie mogą trafić do publicznej historii Git.**
 
-GitHub Pages w repozytorium prywatnym może być publiczne. Przed publikacją sprawdź rzeczywistą widoczność, domenę, ustawienia uprawnień i plany kosztowe. **Zakaz `Deploy from a branch` z `main`, katalogu głównego lub `/docs`.** Publikuj dopiero osobno zatwierdzony `site/`, za pomocą izolowanego artefaktu workflow lub kontrolowanej gałęzi zawierającej wyłącznie wynik. Sam szablon nie włącza automatycznego deploymentu.
+GitHub Pages w repozytorium prywatnym może być publiczne. Przed publikacją sprawdź rzeczywistą widoczność, domenę, ustawienia uprawnień i plany kosztowe. **Zakaz `Deploy from a branch` z `main`, katalogu głównego lub `/docs`.** Publikuj dopiero osobno zatwierdzony `build/site/`, za pomocą izolowanego artefaktu workflow lub kontrolowanej gałęzi zawierającej wyłącznie wynik. Sam szablon nie włącza automatycznego deploymentu.
 
 ## 2. Informacja naukowa dla odbiorcy zewnętrznego
 
@@ -23,7 +23,7 @@ Publiczna strona powinna jasno wyjaśniać cel programu, pytania badawcze, zakre
 | Metody i odtwarzalność | Publiczny opis podejścia, zakresu metod, wersji i ograniczeń; nieujawniający prywatnych danych |
 | Materiały i cytowanie | Odnośniki do zweryfikowanych, legalnie rozpowszechnianych zasobów; wersja migawki ARC |
 
-Nie twórz pustych zakładek ani dublowanych ręcznie list `portfolio/*.json`. Jeśli lista publikacji nie ma niezależnie zatwierdzonych rekordów, w ogóle nie dodawaj zakładki. Nazwy zakładek powinny odpowiadać tytułom stron. Wiele wersji językowych musi przejść identyczną kontrolę merytoryczną i ujawniania danych.
+Nie twórz pustych zakładek ani dublowanych ręcznie list `docs/metadata/*.json`. Jeśli lista publikacji nie ma niezależnie zatwierdzonych rekordów, w ogóle nie dodawaj zakładki. Nazwy zakładek powinny odpowiadać tytułom stron. Wiele wersji językowych musi przejść identyczną kontrolę merytoryczną i ujawniania danych.
 
 ## 3. Powiązanie ARC, MSC, APP, LIB i urządzeń
 
@@ -42,8 +42,8 @@ Na publicznej stronie **nie wolno umieszczać** instrukcji dla agentów AI, prom
 ## 5. Bramka publikacyjna i kontrola po wdrożeniu
 
 1. Ustal aktualne SHA, poziom uprawnień, status publiczny każdego rekordu i dowody uprawniające do jego ujawnienia. Potwierdź, że w publicznym ARC nie ma nawet ścieżek prywatnych projektów.
-2. Uruchom `python scripts/validate_repository.py --phase scaffold`, `python scripts/build_public_catalog.py` i ponownie `python scripts/validate_pages.py`. Generator może zmienić wyłącznie `pages/projects.md`; porównaj wynik z zatwierdzonym katalogiem i źródłami.
-3. W izolowanym CI wykonaj `mkdocs build --strict` i `python scripts/validate_site.py`. Sprawdź cały `site/`, wygenerowany HTML, indeks wyszukiwania, skrypty, obrazy, metadane, linki i zgodność nawigacji. Nie traktuj poprawnego builda jako zatwierdzenia publikacji.
+2. Uruchom `python scripts/validate_repository.py --phase scaffold`, `python scripts/build_public_catalog.py` i ponownie `python scripts/validate_pages.py`. Generator może zmienić wyłącznie `site/projects.md`; porównaj wynik z zatwierdzonym katalogiem i źródłami.
+3. W izolowanym CI wykonaj `mkdocs build --strict` i `python scripts/validate_site.py`. Sprawdź cały `build/site/`, wygenerowany HTML, indeks wyszukiwania, skrypty, obrazy, metadane, linki i zgodność nawigacji. Nie traktuj poprawnego builda jako zatwierdzenia publikacji.
 4. Sprawdź finalny SHA, przegląd techniczny witryny i osobną, jawną zgodę właściciela na publikację konkretnego portalu i zakresu treści. Niezależne review jest opcjonalne. Dopiero wtedy wolno skonfigurować kontrolowane GitHub Pages; brak automatycznego deployu przy merge.
 5. Sprawdź rzeczywistą witrynę po wdrożeniu, HTTPS, widoczność, strony 404, dostępność, linki i możliwość wycofania. Zachowaj identyfikator wdrożenia, SHA i protokół decyzji.
 
@@ -53,9 +53,9 @@ W przypadku wycieku zatrzymaj publikację, zabezpiecz dowody i wycofaj witrynę,
 
 ## 6. Identyfikacja wizualna programu i projektów
 
-Nagłówek każdej strony programu używa logo całego ARC, jeżeli jest dostępne w lokalnej, zatwierdzonej postaci `pages/assets/brand/logo.png` (również WebP lub JPEG). Obsługuje to opcja `theme.logo` w MkDocs. Bez logo widoczny pozostaje tytuł programu. Nie stosuje się zastępczego ani fikcyjnego znaku.
+Nagłówek każdej strony programu używa logo całego ARC, jeżeli jest dostępne w lokalnej, zatwierdzonej postaci `site/assets/brand/logo.png` (również WebP lub JPEG). Obsługuje to opcja `theme.logo` w MkDocs. Bez logo widoczny pozostaje tytuł programu. Nie stosuje się zastępczego ani fikcyjnego znaku.
 
-Wpis publicznego projektu w katalogu może użyć jego własnego znaku `pages/assets/projects/<project_id>.png` (WebP/JPEG również obsługiwane). Znak jest przypisany do identyfikatora projektu, a nie do samego programu. Logo może pojawić się wyłącznie przy projekcie z `visibility=public` i `public_listing=true`, z poprawnym publicznym adresem. Samo występowanie grafiki w innym repozytorium nie uprawnia do kopiowania jej na Pages.
+Wpis publicznego projektu w katalogu może użyć jego własnego znaku `site/assets/projects/<project_id>.png` (WebP/JPEG również obsługiwane). Znak jest przypisany do identyfikatora projektu, a nie do samego programu. Logo może pojawić się wyłącznie przy projekcie z `visibility=public` i `public_listing=true`, z poprawnym publicznym adresem. Samo występowanie grafiki w innym repozytorium nie uprawnia do kopiowania jej na Pages.
 
 Każdy obraz musi znajdować się w jawnej liście `config/pages-policy.json:public_files`, z sumą SHA-256 w `approved_image_sha256` odpowiadającą dokładnie opublikowanym bajtom. Kontrolę metadanych i kompletności przeprowadzają walidatory Pages. Dla logo programu `python scripts/site_branding.py --apply` ustawia lokalną ścieżkę w `mkdocs.yml`. Bez tej operacji CI zatrzyma niespójny nagłówek. W CI używany jest tryb tylko do odczytu, `python scripts/site_branding.py`. Publikacja pozostaje osobną czynnością.
 

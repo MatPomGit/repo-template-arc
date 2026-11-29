@@ -10,18 +10,18 @@ class AgentGovernanceTests(unittest.TestCase):
         contract = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/AGENT_WORKFLOW.md").read_text(encoding="utf-8")
         for item in ("R0", "R1", "R2", "R3", "DoR", "DoD", "exact",
-                     "Research Autopilot", "pages/"):
+                     "Research Autopilot", "site/"):
             with self.subTest(item=item):
                 self.assertIn(item.lower(), (contract + workflow).lower())
 
     def test_no_contribution_guide_and_no_public_agent_docs(self):
         self.assertFalse((ROOT / "CONTRIBUTING.md").exists())
-        self.assertFalse((ROOT / "pages/AGENTS.md").exists())
-        self.assertFalse((ROOT / "pages/CONTRIBUTING.md").exists())
+        self.assertFalse((ROOT / "site/AGENTS.md").exists())
+        self.assertFalse((ROOT / "site/CONTRIBUTING.md").exists())
 
     def test_hybrid_ownership_documentation_guardrails(self):
         documents = {
-            "portfolio/README.md": ("local", "external"),
+            "docs/metadata/README.md": ("local", "external"),
             "REPRODUCIBILITY.md": ("local", "external"),
             "docs/data-policy.md": ("local", "external", "publicznym ARC"),
             "docs/releases.md": ("local", "external", "manuskrypt"),
@@ -34,8 +34,8 @@ class AgentGovernanceTests(unittest.TestCase):
                     self.assertIn(phrase, content)
 
     def test_canonical_research_registries_preserved(self):
-        for name in ("portfolio/projects.json", "portfolio/papers.json",
-                     "portfolio/dependencies.json", "areas/index.json"):
+        for name in ("docs/metadata/projects.json", "docs/metadata/papers.json",
+                     "docs/metadata/dependencies.json", "docs/metadata/areas.json"):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).is_file())
 

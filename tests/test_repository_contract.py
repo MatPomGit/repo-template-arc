@@ -28,6 +28,14 @@ class ARCContractTests(unittest.TestCase):
     def test_scaffold_passes(self):
         self.assertEqual(validate(ROOT,"scaffold"),[])
 
+    def test_canonical_layout_is_isolated(self):
+        for path in ("areas", "portfolio", "pages", "build/site"):
+            if path == "build/site":
+                continue  # CI may build after the scaffold check.
+            self.assertFalse((ROOT / path).exists(), path)
+        self.assertTrue((ROOT / "site/index.md").is_file())
+        self.assertTrue((ROOT / "docs/metadata/papers.json").is_file())
+
     def test_unconfigured_publish_is_blocked(self):
         issues=validate(ROOT,"publish")
         self.assertTrue(issues)
@@ -41,8 +49,8 @@ class ARCContractTests(unittest.TestCase):
     def test_private_project_never_in_public_pages(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            (root/"portfolio").mkdir()
-            (root/"portfolio/projects.json").write_text(json.dumps({"schema_version":2,"projects":[{
+            (root/"docs/metadata").mkdir(parents=True, exist_ok=True)
+            (root/"docs/metadata/projects.json").write_text(json.dumps({"schema_version":2,"projects":[{
                 **candidate(),"public_listing":True,"pages_url":"https://internal.example/private"
             }]}),encoding="utf-8")
             result=render(root)
@@ -52,23 +60,23 @@ class ARCContractTests(unittest.TestCase):
     def test_public_catalog_is_written_only_to_pages(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
-            for folder in ("portfolio", "pages", "docs", "config"):
-                (root/folder).mkdir()
-            (root/"portfolio/projects.json").write_text(
+            for folder in ("docs/metadata", "site", "docs", "config"):
+                (root/folder).mkdir(parents=True, exist_ok=True)
+            (root/"docs/metadata/projects.json").write_text(
                 json.dumps({"schema_version":2,"projects":[]}), encoding="utf-8")
             (root/"config/pages-policy.json").write_text(
                 json.dumps({"public_files":["index.md","projects.md"]}), encoding="utf-8")
             output=write_catalog(root)
-            self.assertEqual(output, root/"pages/projects.md")
+            self.assertEqual(output, root/"site/projects.md")
             self.assertFalse((root/"docs/projects.md").exists())
             self.assertEqual(output.read_text(encoding="utf-8"), render(root))
 
     def test_public_catalog_is_blocked_without_allowlist(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
-            for folder in ("portfolio", "pages", "config"):
-                (root/folder).mkdir()
-            (root/"portfolio/projects.json").write_text(
+            for folder in ("docs/metadata", "site", "config"):
+                (root/folder).mkdir(parents=True, exist_ok=True)
+            (root/"docs/metadata/projects.json").write_text(
                 json.dumps({"schema_version":2,"projects":[]}), encoding="utf-8")
             (root/"config/pages-policy.json").write_text(
                 json.dumps({"public_files":["index.md"]}), encoding="utf-8")
@@ -88,8 +96,8 @@ class ARCContractTests(unittest.TestCase):
             meta=json.loads((dst/"program.json").read_text(encoding="utf-8"))
             meta["programme"]="arc-neuro"
             (dst/"program.json").write_text(json.dumps(meta),encoding="utf-8")
-            (dst/"areas/index.json").write_text(json.dumps({"lines":[{"id":"ndd","title":"NDD"}]}),encoding="utf-8")
-            (dst/"portfolio/projects.json").write_text(json.dumps({"schema_version":2,"projects":[candidate(),candidate()]}),encoding="utf-8")
+            (dst/"docs/metadata/areas.json").write_text(json.dumps({"lines":[{"id":"ndd","title":"NDD"}]}),encoding="utf-8")
+            (dst/"docs/metadata/projects.json").write_text(json.dumps({"schema_version":2,"projects":[candidate(),candidate()]}),encoding="utf-8")
             self.assertTrue(any("duplicate project" in x.lower() for x in validate(dst,"scaffold")))
 
     def test_public_arc_rejects_private_metadata_even_if_hidden_from_pages(self):
@@ -102,9 +110,9 @@ class ARCContractTests(unittest.TestCase):
             meta["repository_visibility"] = "public"
             meta["programme"] = "arc-neuro"
             (dst / "program.json").write_text(json.dumps(meta), encoding="utf-8")
-            (dst / "areas/index.json").write_text(
+            (dst / "docs/metadata/areas.json").write_text(
                 json.dumps({"lines": [{"id": "ndd", "title": "NDD"}]}), encoding="utf-8")
-            (dst / "portfolio/projects.json").write_text(
+            (dst / "docs/metadata/projects.json").write_text(
                 json.dumps({"schema_version":2,"projects": [candidate()]}), encoding="utf-8")
             issues = validate(dst, "scaffold")
             self.assertTrue(any("Private project metadata unsafe" in x for x in issues))
@@ -119,9 +127,9 @@ class ARCContractTests(unittest.TestCase):
             meta["repository_visibility"] = "private"
             meta["programme"] = "arc-neuro"
             (dst / "program.json").write_text(json.dumps(meta), encoding="utf-8")
-            (dst / "areas/index.json").write_text(
+            (dst / "docs/metadata/areas.json").write_text(
                 json.dumps({"lines": [{"id": "ndd", "title": "NDD"}]}), encoding="utf-8")
-            (dst / "portfolio/projects.json").write_text(
+            (dst / "docs/metadata/projects.json").write_text(
                 json.dumps({"schema_version":2,"projects": [candidate()]}), encoding="utf-8")
             state = dst / "PROJECT_STATE.yaml"
             state.write_text(state.read_text().replace("programme: arc-REPLACE", "programme: arc-neuro")
@@ -138,9 +146,9 @@ class ARCContractTests(unittest.TestCase):
             meta = json.loads((dst / "program.json").read_text(encoding="utf-8"))
             meta["programme"] = "arc-neuro"
             (dst / "program.json").write_text(json.dumps(meta), encoding="utf-8")
-            (dst / "areas/index.json").write_text(
+            (dst / "docs/metadata/areas.json").write_text(
                 json.dumps({"lines": [{"id": "ndd", "title": "NDD"}]}), encoding="utf-8")
-            (dst / "portfolio/projects.json").write_text(
+            (dst / "docs/metadata/projects.json").write_text(
                 json.dumps({"schema_version":2,"projects": [candidate()]}), encoding="utf-8")
             self.assertTrue(any("Set repository_visibility" in x for x in validate(dst)))
 

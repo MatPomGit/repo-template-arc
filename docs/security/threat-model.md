@@ -5,7 +5,7 @@
 | Powierzchnia | Zagrożenie | Minimalna kontrola |
 | --- | --- | --- |
 | Publiczne repo ARC | Ujawnienie nazwy prywatnego projektu mimo `public_listing:false` | Odrzucenie prywatnych wpisów już w rejestrach |
-| GitHub Pages | Kopia `docs/`, promptów, dokumentów roboczych, obrazów z metadanymi | `pages/`, jawna allowlista, kontrola treści i renderu |
+| GitHub Pages | Kopia `docs/`, promptów, dokumentów roboczych, obrazów z metadanymi | `site/`, jawna allowlista, kontrola treści i renderu |
 | `audit-live` | Wycieki tokenów lub metadanych prywatnego repo | Odrębna tożsamość, minimalny dostęp, bez publicznego CI |
 | Submoduły | Niezaufany kod, wykradzione credentials | Pinned gitlink, izolacja, kontrola URI i uprawnień |
 | Dane i dowody | Błędny SHA, duplikaty, fikcyjne DOI | Zgodność z kanonicznym źródłem i niezależny przegląd |

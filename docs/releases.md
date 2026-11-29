@@ -24,7 +24,7 @@ Pakiety `arc-catalogue` i `arc-reproducibility` nie powinny zawierać pełnych m
 
 Dla planowanej wersji przygotuj **nieśledzony** manifest `outputs/arc-release-manifest.json` zawierający co najmniej: `schema_version`, `kind`, `version`, `programme`, `commit_sha`, `audience` (`public`/`restricted`), sumy SHA-256 kanonicznych rejestrów i co najmniej jednego konkretnego artefaktu oraz rzeczywiste wyniki kontroli. Manifest powinien wiązać:
  
-`ARC commit -> program.json -> areas/index.json -> portfolio/projects.json + papers.json + dependencies.json -> canonical owner SHA (ARC/local albo project snapshot SHA/external) -> manuscript source / app-lib release -> dataset manifest / checksum -> scientific result / verified DOI`.
+`ARC commit -> program.json -> docs/metadata/areas.json -> docs/metadata/projects.json + papers.json + dependencies.json -> canonical owner SHA (ARC/local albo project snapshot SHA/external) -> manuscript source / app-lib release -> dataset manifest / checksum -> scientific result / verified DOI`.
 
 Elementy niepubliczne opisuj wyłącznie w chronionym obiegu. Nie wystawiaj URL lub nawet nazwy prywatnego `msc-*` w publicznym manifeście. Stan `STALE` w audycie live oznacza pojawienie się nowego commita, a nie brak odtwarzalności historycznej migawki; `UNAVAILABLE` nie znaczy `PASS`.
 

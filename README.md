@@ -11,9 +11,9 @@ Zakres programu wynika z jego głównych pytań naukowych, a nie wyłącznie z z
 
 ## Programy i projekty
 
-Indeks projektów znajduje się w [rejestrze projektów](portfolio/projects.json), a indeks manuskryptów w [rejestrze artykułów](portfolio/papers.json). [Rejestr zależności](portfolio/dependencies.json) wiąże badania z wykorzystywanymi narzędziami i zasobami. Metadane rozróżniają stan naukowy pracy i etap jej publikacji.
+Indeks projektów znajduje się w [rejestrze projektów](docs/metadata/projects.json), a indeks manuskryptów w [rejestrze artykułów](docs/metadata/papers.json). [Rejestr zależności](docs/metadata/dependencies.json) wiąże badania z wykorzystywanymi narzędziami i zasobami. Metadane rozróżniają stan naukowy pracy i etap jej publikacji.
 
-Publiczny portal programu, jeśli został uruchomiony, korzysta wyłącznie z wydzielonego katalogu [Pages](pages/index.md). Zatwierdzone pozycje katalogu są powiązane z oryginalnymi repozytoriami. Grafiki identyfikujące program i poszczególne projekty mogą występować w publicznym portalu, jeżeli zostały udostępnione i zatwierdzone.
+Publiczny portal programu, jeśli został uruchomiony, korzysta wyłącznie z wydzielonego katalogu [Pages](site/index.md). Zatwierdzone pozycje katalogu są powiązane z oryginalnymi repozytoriami. Grafiki identyfikujące program i poszczególne projekty mogą występować w publicznym portalu, jeżeli zostały udostępnione i zatwierdzone.
 
 ## Metody i odtwarzalność
 

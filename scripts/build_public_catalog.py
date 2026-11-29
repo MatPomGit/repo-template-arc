@@ -51,7 +51,7 @@ def render(root:Path)->str:
 def write_catalog(root:Path)->Path:
     """Write only the explicitly allowlisted public project catalog."""
     root=Path(root).resolve()
-    path=root/"pages/projects.md"
+    path=root/"site/projects.md"
     if path.is_symlink() or not path.parent.is_dir() or path.parent.is_symlink():
         raise SystemExit("UNAVAILABLE: public pages directory unsafe or missing")
     policy=json.loads((root/"config/pages-policy.json").read_text(encoding="utf-8"))

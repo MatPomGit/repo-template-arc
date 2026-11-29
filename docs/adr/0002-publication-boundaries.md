@@ -10,7 +10,7 @@ ARC może indeksować informacje z prywatnych projektów. Publikowanie bezpośre
 
 ## Propozycja
 
-Dokumentacja repozytorium pozostaje w `docs/`, a **wyłącznie** zatwierdzona projekcja publiczna w `pages/`. Każdy zasób publiczny jest na liście `config/pages-policy.json`. Generator katalogu czyta tylko dozwolone, jawne rekordy, nie wykonuje `audit-live` i nie pobiera prywatnych zasobów. Publikacja jest osobną czynnością, poprzedzoną przeglądem renderowanych materiałów i kontroli widoczności witryny.
+Dokumentacja repozytorium pozostaje w `docs/`, a **wyłącznie** zatwierdzona projekcja publiczna w `site/`. Każdy zasób publiczny jest na liście `config/pages-policy.json`. Generator katalogu czyta tylko dozwolone, jawne rekordy, nie wykonuje `audit-live` i nie pobiera prywatnych zasobów. Publikacja jest osobną czynnością, poprzedzoną przeglądem renderowanych materiałów i kontroli widoczności witryny.
 
 ## Alternatywy
 
