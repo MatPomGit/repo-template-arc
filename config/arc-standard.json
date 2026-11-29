@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-29",
+  "root_limits": {
+    "README.md": 8000,
+    "AGENTS.md": 12000,
+    "ARCHITECTURE.md": 12000,
+    "GOVERNANCE.md": 7000,
+    "RESEARCH.md": 9000,
+    "SECURITY.md": 10000,
+    "REPRODUCIBILITY.md": 10000,
+    "CHANGELOG.md": 15000,
+    "ROADMAP.md": 9000,
+    "SUPPORT.md": 6000,
+    "CODE_OF_CONDUCT.md": 6000,
+    "TEMPLATE_SETUP.md": 11000,
+    ".github/AGENT_WORKFLOW.md": 10000
+  },
+  "glob_limits": {
+    "docs/**/*.md": 10000,
+    "docs/adr/[0-9][0-9][0-9][0-9]-*.md": 6500,
+    "reviews/*.md": 20000,
+    "manuscripts/*/README.md": 10000,
+    "papers/*/*/README.md": 10000
+  },
+  "page_limit": 6000,
+  "generated_articles_limit": 100000,
+  "package_files": [
+    "README.md",
+    "main.tex",
+    "references.bib",
+    "study.md",
+    "study.yaml",
+    "journal-targets.md",
+    "CHANGELOG.md"
+  ],
+  "v3_files": [
+    "paper.json"
+  ]
+}

@@ -5,7 +5,7 @@
   "exact_limits": {
     "AGENTS.md": 12000,
     ".github/AGENT_WORKFLOW.md": 10000,
-    "README.md": 12000,
+    "README.md": 8000,
     "ARCHITECTURE.md": 12000,
     "SECURITY.md": 10000,
     "CODE_OF_CONDUCT.md": 6000,
@@ -48,6 +48,8 @@
     "equipment/*.md": 8000,
     "software/*.md": 8000,
     ".github/ISSUE_TEMPLATE/*.md": 5000,
-    ".github/PULL_REQUEST_TEMPLATE.md": 5000
+    ".github/PULL_REQUEST_TEMPLATE.md": 5000,
+    "manuscripts/*/README.md": 10000,
+    "papers/*/*/README.md": 10000
   }
 }

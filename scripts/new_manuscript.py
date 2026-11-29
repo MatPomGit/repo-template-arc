@@ -47,7 +47,7 @@ def create(root: Path, *, ident: str, title: str, area: str,
     if manuscript_root == "papers":
         directory = directory / area
     directory = directory / ident
-    files = {name: directory / name for name in ("main.tex", "study.yaml", "references.bib", "README.md")}
+    files = {name: directory / name for name in ("main.tex", "study.yaml", "references.bib", "README.md", "study.md", "journal-targets.md", "CHANGELOG.md")}
     for path in files.values():
         safe_target(root, path)
     reg_path = root / "portfolio/papers.json"
@@ -163,6 +163,9 @@ def create(root: Path, *, ident: str, title: str, area: str,
         files["references.bib"]: "% Verified references will be added here.\n",
         files["README.md"]: "# " + title + "\n\nID: " + ident +
                             "\n\nWstępny manuskrypt naukowy; brak wyników empirycznych.\n",
+        files["study.md"]: "# Plan badania\n\nFormalny plan: [study.yaml](study.yaml). Szczegóły wymagają opracowania naukowego.\n",
+        files["journal-targets.md"]: "# Czasopisma docelowe\n\nNie ustalono; wymagany przegląd zakresu, kosztów i wymagań czasopism.\n",
+        files["CHANGELOG.md"]: "# Historia zmian\n\n## 0.1.0 (" + date.today().isoformat() + ")\n\nUtworzono szkic koncepcyjny.\n",
         reg_path: json.dumps(register, ensure_ascii=False, indent=2) + "\n",
         state_path: state,
     }

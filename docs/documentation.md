@@ -8,7 +8,8 @@ Automatycznym źródłem jest [config/documentation-policy.json](../config/docum
 
 | Dokument | Limit znaków |
 | --- | ---: |
-| `AGENTS.md`, `README.md`, `ARCHITECTURE.md` | 12 000 |
+| `README.md` | 8 000 |
+| `AGENTS.md`, `ARCHITECTURE.md` | 12 000 |
 | `SECURITY.md`, procedura agentów, runbook | 10 000 |
 | `CODE_OF_CONDUCT.md`, `SUPPORT.md`, pojedynczy ADR | 6 000–6 500 |
 | `GOVERNANCE.md` | 7 000 |
@@ -29,3 +30,5 @@ Kontrole `python scripts/validate_documentation.py` i `python scripts/validate_p
 **Pierwsza strona Pages:** użyj odrębnego `pages/`, zatwierdź każdy plik i zewnętrzną widoczność, usuń instrukcje agentowe, uwagi redakcyjne i wewnętrzne metadane. Najpierw przegląd, potem osobna autoryzacja publikacji.
 
 **Przed wydaniem:** potwierdź licencję, bezpieczeństwo, prawa do treści, aktualność SHA, statusy artykułów, wygenerowany katalog i wynik testów. Przed zmianą każdej polityki zachowaj dokładny SHA i decyzję review.
+
+Zasady pakietów naukowych i wspólne limity: [standard ARC](arc-standard.md).
