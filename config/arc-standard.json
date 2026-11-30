@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "date": "2026-11-29",
+  "version": "1.1.0",
+  "date": "2026-11-30",
   "root_limits": {
     "README.md": 8000,
     "AGENTS.md": 12000,
@@ -31,7 +31,8 @@
     "study.md",
     "study.yaml",
     "journal-targets.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "ROADMAP.md"
   ],
   "v3_files": [
     "paper.json"

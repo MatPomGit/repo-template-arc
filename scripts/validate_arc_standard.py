@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +11,36 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def valid_roadmap(path: Path) -> bool:
+    if not path.is_file() or path.is_symlink():
+        return False
+    try:
+        content = path.read_text(encoding="utf-8").strip()
+        if not content:
+            return False
+        if not content.startswith("Plan:"):
+            return True
+        match = re.fullmatch(r"Plan: \[[^\]\n]+\]\(([^()\n]+)\)", content)
+        if not match:
+            return False
+        relative = Path(match.group(1))
+        if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".md":
+            return False
+        if relative == Path("ROADMAP.md") or not relative.parts:
+            return False
+        target = path.parent
+        for part in relative.parts:
+            target = target / part
+            if target.is_symlink():
+                return False
+        if not target.is_file():
+            return False
+        target_content = target.read_text(encoding="utf-8").strip()
+        return bool(target_content) and not target_content.startswith("Plan:")
+    except (OSError, UnicodeError):
+        return False
 
 
 def audit(root: Path = ROOT, strict: bool = False):
@@ -46,7 +77,10 @@ def audit(root: Path = ROOT, strict: bool = False):
         allowed = set(exceptions.get(rel, []))
         for filename in sorted(required):
             path = folder / filename
-            if path.is_file() and not path.is_symlink() and path.stat().st_size:
+            if filename == "ROADMAP.md":
+                if valid_roadmap(path):
+                    continue
+            elif path.is_file() and not path.is_symlink() and path.stat().st_size:
                 continue
             entry = f"{rel}/{filename}"
             gaps.append(entry)

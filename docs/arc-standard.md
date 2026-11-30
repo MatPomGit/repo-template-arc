@@ -1,6 +1,6 @@
 # Wspólny standard dokumentacji ARC
 
-Wersja 1.0.0, 2026-11-29. Źródło kanoniczne: [repo-template-arc](https://github.com/MatPomGit/repo-template-arc). Kopie lokalne tego dokumentu, config/arc-standard.json, scripts/validate_arc_standard.py i tests/test_arc_standard.py synchronizuje się w jednym PR na repozytorium po zmianie wersji standardu.
+Wersja 1.1.0, 2026-11-30. Źródło kanoniczne: [repo-template-arc](https://github.com/MatPomGit/repo-template-arc). Kopie lokalne tego dokumentu, config/arc-standard.json, scripts/validate_arc_standard.py i tests/test_arc_standard.py synchronizuje się w jednym PR na repozytorium po zmianie wersji standardu.
 
 ## Dokumentacja
 
@@ -9,6 +9,12 @@ Jedno źródło prawdy dla każdego faktu. README jest skierowany do czytelnika 
 ## Pakiet manuskryptu
 
 Nowa własna praca ma jeden globalny identyfikator MSC, jedno repozytorium kanoniczne oraz main.tex, README.md, references.bib, study.md, study.yaml, journal-targets.md i CHANGELOG.md; przy schemacie v3 także paper.json. Katalogi sections/, figures/, tables/, protocol/, analysis/, tests/ i results/ tworzy się, gdy są potrzebne. Pliki study.md i study.yaml mają odpowiednio rolę opisu dla człowieka i formalnego planu; nie utrzymywać dwóch sprzecznych definicji. Właściciela naukowego Mateusz Pomianek należy jawnie wskazać w nowych własnych pracach; potwierdzonych autorów i współautorów zapisywać zgodnie z wkładem, bez przypisywania autorstwa prac zewnętrznych. Schemat v3 i statusy dowodów pozostają obowiązujące.
+
+## Plan wykonawczy manuskryptu
+
+Każda lokalna praca MSC ma kanoniczny plan wykonawczy: domyślnie ROADMAP.md, alternatywnie istniejący niepusty plik Markdown w pakiecie wskazany w jednowierszowym ROADMAP.md w postaci `Plan: [kanoniczny plan](ścieżka.md)`. Odsyłacz nie powiela treści. Plan identyfikuje indywidualne zadania, zależności, statusy, mierzalne rezultaty, kryteria odbioru, dowody i następny dopuszczalny krok; odsyła do istniejących Issues zamiast powielać kolejkę. Dla IDEA/HOLD stosować GO/NO-GO i zachować wymagane zgody. Nie wymuszać pełnego cyklu empirycznego dla prac teoretycznych lub technicznych. Plan zewnętrznego MSC pozostaje u właściciela; lokalny indeks nie jest pakietem manuskryptu.
+
+Walidator offline sprawdza obecność niepustego planu lub poprawność lokalnego odsyłacza, nie potwierdza jakości naukowej ani statusu zadań w GitHub. Odsyłacz musi wskazywać zwykły niepusty plik Markdown wewnątrz tego samego pakietu, bez symlinków i kolejnych odsyłaczy. Plan oparty na Issues może zawierać ich zweryfikowane odnośniki i lokalny punkt wznowienia. Przy migracji zachować udokumentowane zastane wyjątki per ścieżka; brak ROADMAP.md można wpisać tylko dla faktycznie istniejącego historycznego pakietu, z usunięciem wyjątku po uzupełnieniu. W trybie strict wyjątki nie obowiązują. Nie propagować nowej wersji do innych ARC bez ich lokalnej rekonsyliacji.
 
 ## Redakcja naukowa
 
