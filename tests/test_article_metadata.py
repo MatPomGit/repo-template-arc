@@ -160,3 +160,57 @@ class ArticleMetadataTests(unittest.TestCase):
             actual = json.loads(index.read_text())["papers"][0]
             self.assertEqual("manuscripts/MSC-TEST-P01/article.yaml", actual["study_plan"])
             self.assertEqual(2, json.loads(index.read_text())["schema_version"])
+
+    def test_mixed_migration_refuses_dangling_canonical_references_before_writes(self):
+        import json
+        import subprocess
+        for kind in ("dependency", "markdown", "registry"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                first, paper, _, _ = self.fixture(root)
+                second, _, _, _ = self.fixture(root, "MSC-TEST-P02")
+                data, paths = prepare(first)
+                old_target = "manuscripts/MSC-TEST-P02/study.md"
+                if kind == "dependency":
+                    data["dependencies"]["tools"] = [{"ref": "T", "contract_path": old_target}]
+                elif kind == "markdown":
+                    data["overview"] = "[Method](../MSC-TEST-P02/study.md#method)\n"
+                apply(first, data, paths, True)
+                before = (first / "article.yaml").read_bytes()
+                if kind == "registry":
+                    (root / "config").mkdir()
+                    (root / "program.json").write_text('{"schema_version":3}')
+                    index = root / "config/papers-v2.json"
+                    row = {"id": first.name, "study_plan": old_target}
+                    index.write_text(json.dumps({"schema_version": 2, "papers": [row]}))
+                    old_index = index.read_bytes()
+                script = Path(__file__).resolve().parents[1] / "scripts/migrate_article.py"
+                result = subprocess.run([sys.executable, str(script), "--root", str(root),
+                                         "--apply", "--remove-legacy"], capture_output=True, text=True)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(first.name + ": canonical metadata references legacy files", result.stderr)
+                self.assertEqual(before, (first / "article.yaml").read_bytes())
+                self.assertFalse((second / "article.yaml").exists())
+                self.assertTrue((second / "study.md").is_file())
+                if kind == "registry":
+                    self.assertEqual(old_index, index.read_bytes())
+
+    def test_mixed_migration_allows_already_canonical_references(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first, _, _, _ = self.fixture(root)
+            second, _, _, _ = self.fixture(root, "MSC-TEST-P02")
+            data, paths = prepare(first)
+            data["dependencies"]["tools"] = [{
+                "ref": "T", "contract_path": "manuscripts/MSC-TEST-P02/article.yaml"}]
+            data["overview"] = "[Method](../MSC-TEST-P02/article.yaml)\n"
+            apply(first, data, paths, True)
+            before = (first / "article.yaml").read_bytes()
+            script = Path(__file__).resolve().parents[1] / "scripts/migrate_article.py"
+            result = subprocess.run([sys.executable, str(script), "--root", str(root),
+                                     "--apply", "--remove-legacy"], capture_output=True, text=True)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(before, (first / "article.yaml").read_bytes())
+            self.assertTrue((second / "article.yaml").is_file())
+            self.assertFalse((second / "study.md").exists())

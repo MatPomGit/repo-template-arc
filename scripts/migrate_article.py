@@ -216,8 +216,22 @@ def main() -> int:
     for folder in folders:
         existing = (folder / NAME).exists() or (folder / NAME).is_symlink()
         if existing:
-            load_article(folder)
-            if not args.remove_legacy or not any((folder / f).exists() for f in LEGACY_FILES):
+            current = load_article(folder)
+            has_legacy = any((folder / f).exists() for f in LEGACY_FILES)
+            if args.remove_legacy and not has_legacy:
+                # A canonical-only package is not rewritten by this migration.
+                # Detect links to files scheduled for deletion elsewhere before
+                # writing any package or registry.
+                relative = folder.relative_to(root).as_posix()
+                record = paper_record(current)
+                indexed = registry.get(folder.name, {})
+                if (rebind_record(record, redirects) != record
+                        or rebind_record(indexed, redirects) != indexed
+                        or any(rebind_document(value, relative, redirects) != value
+                               for name in DOCUMENT_FIELDS
+                               if isinstance(value := document(current, name), str))):
+                    raise ValueError(f"{folder.name}: canonical metadata references legacy files; reconcile before removal")
+            if not args.remove_legacy or not has_legacy:
                 continue
         candidates.append((folder, *prepare(folder, registry.get(folder.name),
                                             compare_existing=existing, root=root, redirects=redirects)))
