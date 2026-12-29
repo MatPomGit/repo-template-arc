@@ -354,6 +354,13 @@ def validate(root: Path, phase: str = "scaffold", verified_repository: str | Non
             if (isinstance(study, str) and study.endswith(".yaml") and
                     safe_relative_study_path(study)):
                 issues.extend(validate_study(root, study, str(manuscript.get("id", ""))))
+                if Path(study).name == "article.yaml":
+                    try:
+                        from article_metadata import load_article, paper_record
+                        if paper_record(load_article((root / study).parent)) != manuscript:
+                            issues.append("ARTICLE_REGISTRY_DRIFT: " + str(manuscript.get("id")))
+                    except (OSError, ValueError, TypeError) as exc:
+                        issues.append("ARTICLE_INVALID: " + str(exc))
 
     submodule_records = {
         p["submodule_path"]: p for p in registered_projects

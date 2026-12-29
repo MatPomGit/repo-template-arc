@@ -3,6 +3,10 @@
 ## Unreleased
 - Uproszczono strukturę KISS: dokumentacja aparatury i oprogramowania w `docs/`, przykłady w `tests/fixtures/`, brak osobnych katalogów audytów i pustych szablonów.
 
+## 0.2.0 (robocza rewizja, bez wydania)
+
+- Standard ARC 2.0: jeden article.yaml, migrator z kontrolą zachowania treści, zgodny odczyt starszych pakietów i tryb ścisły.
+
 ## Zmiany robocze (bez wydania szablonu)
 
 - Dodano izolowany test pełnego przebiegu CLI oraz kontrolę braku niezamierzonej publikacji MSC.

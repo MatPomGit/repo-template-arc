@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 from _generator_io import safe_target, write_batch
 from _registry_layout import registry_path
+from article_metadata import assemble, dumps, load_article, paper_record, study_record, parse
 
 MSC = re.compile(r"^MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 STUDY_TYPES = {"empirical", "simulation", "methods", "review", "theoretical"}
@@ -48,7 +49,7 @@ def create(root: Path, *, ident: str, title: str, area: str,
     if manuscript_root == "papers":
         directory = directory / area
     directory = directory / ident
-    files = {name: directory / name for name in ("main.tex", "study.yaml", "references.bib", "README.md", "study.md", "journal-targets.md", "CHANGELOG.md")}
+    files = {name: directory / name for name in ("main.tex", "article.yaml", "references.bib")}
     for path in files.values():
         safe_target(root, path)
     reg_path = registry_path(root, "papers")
@@ -69,7 +70,7 @@ def create(root: Path, *, ident: str, title: str, area: str,
         record = existing[0]
         recorded_owner = record.get("owner")
         recorded_manuscript = record.get("manuscript")
-        study_path = str(files["study.yaml"].relative_to(root))
+        study_path = str(files["article.yaml"].relative_to(root))
         matches = (
             len(existing) == 1
             and record.get("title") == title
@@ -91,11 +92,12 @@ def create(root: Path, *, ident: str, title: str, area: str,
                 matches = False
             else:
                 try:
-                    current_study = yaml.safe_load(files["study.yaml"].read_text(encoding="utf-8"))
+                    current_study = study_record(load_article(directory))
                 except (OSError, ValueError, yaml.YAMLError):
                     matches = False
                 else:
-                    matches = isinstance(current_study, dict) and current_study.get("study_type") == study_type
+                    matches = (isinstance(current_study, dict) and current_study.get("study_type") == study_type
+                               and paper_record(load_article(directory)) == record)
             if matches and authors is not None:
                 source_now = files["main.tex"].read_text(encoding="utf-8")
                 matches = r"\author{" + tex_escape(authors) + "}" in source_now
@@ -142,7 +144,7 @@ def create(root: Path, *, ident: str, title: str, area: str,
         "publication_stage": "concept", "relation": "primary",
         "owner": {"mode": "local", "repository": repository, "project_id": None},
         "manuscript": {"path": str(files["main.tex"].relative_to(root)), "format": "latex"},
-        "study_plan": str(files["study.yaml"].relative_to(root)),
+        "study_plan": str(files["article.yaml"].relative_to(root)),
         "public_listing": False, "public_summary": None, "doi": None, "preprint_url": None,
         "preregistration_url": None, "publication_url": None,
         "stage_evidence": None,
@@ -158,15 +160,17 @@ def create(root: Path, *, ident: str, title: str, area: str,
                    date.today().isoformat(), state, count=1, flags=re.M)
     register["papers"].append(record)
     register["papers"].sort(key=lambda x: x["id"])
+    article = assemble(record, parse(study), {
+        "README.md": "# " + title + "\n\nID: " + ident + "\n",
+        "study.md": "",
+        "ROADMAP.md": "T01: określić pytanie, wkład i wykonalność; status NOT_STARTED.\n",
+        "journal-targets.md": "Nie ustalono; wymagany przegląd zakresu, kosztów i wymagań czasopism.\n",
+        "CHANGELOG.md": "## 0.1.0 (" + date.today().isoformat() + ")\nUtworzono szkic koncepcyjny.\n",
+    })
     updates = {
         files["main.tex"]: source,
-        files["study.yaml"]: study,
+        files["article.yaml"]: dumps(article),
         files["references.bib"]: "% Verified references will be added here.\n",
-        files["README.md"]: "# " + title + "\n\nID: " + ident +
-                            "\n\nWstępny manuskrypt naukowy; brak wyników empirycznych.\n",
-        files["study.md"]: "# Plan badania\n\nFormalny plan: [study.yaml](study.yaml). Szczegóły wymagają opracowania naukowego.\n",
-        files["journal-targets.md"]: "# Czasopisma docelowe\n\nNie ustalono; wymagany przegląd zakresu, kosztów i wymagań czasopism.\n",
-        files["CHANGELOG.md"]: "# Historia zmian\n\n## 0.1.0 (" + date.today().isoformat() + ")\n\nUtworzono szkic koncepcyjny.\n",
         reg_path: json.dumps(register, ensure_ascii=False, indent=2) + "\n",
         state_path: state,
     }
