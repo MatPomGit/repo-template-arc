@@ -141,6 +141,22 @@ class GeneratorTests(unittest.TestCase):
             self.new()
         self.assertFalse((self.root/"manuscripts").exists())
 
+    def test_article_size_limit_applies_to_projected_study_not_whole_package(self):
+        from article_metadata import dumps, load_article
+        self.init()
+        self.new()
+        rel = "manuscripts/MSC-ADHD-P01/article.yaml"
+        path = self.root / rel
+        data = load_article(path.parent)
+        data["overview"] = "x" * 140000
+        path.write_text(dumps(data), encoding="utf-8")
+        self.assertGreater(path.stat().st_size, 131072)
+        self.assertEqual([], validate_study(self.root, rel, "MSC-ADHD-P01"))
+        data["study"]["formal"]["research_question"] = "x" * 140000
+        path.write_text(dumps(data), encoding="utf-8")
+        self.assertEqual(["STUDY_TOO_LARGE: " + rel],
+                         validate_study(self.root, rel, "MSC-ADHD-P01"))
+
     def test_study_validator_rejects_parent_symlink(self):
         self.init()
         self.new()

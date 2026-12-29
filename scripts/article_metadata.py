@@ -10,6 +10,7 @@ import yaml
 
 NAME = "article.yaml"
 SCHEMA_VERSION = 1
+MAX_ARTICLE_BYTES = 2_000_000
 LEGACY_FILES = (
     "paper.json", "study.yaml", "study.md", "README.md", "ROADMAP.md",
     "journal-targets.md", "CHANGELOG.md", "TODO.md", "RESULTS_PLAN.md",
@@ -84,7 +85,7 @@ def dumps(data: dict[str, Any]) -> str:
 
 def read_text(path: Path) -> str:
     # Metadata must be local and ordinary UTF-8 files, not linked to another package.
-    if path.is_symlink() or not path.is_file() or path.stat().st_size > 2_000_000:
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_ARTICLE_BYTES:
         raise ValueError(f"Invalid metadata path: {path.name}")
     return path.read_bytes().decode("utf-8")
 

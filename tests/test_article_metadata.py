@@ -5,15 +5,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record
-from migrate_article import apply, prepare
+from migrate_article import apply, legacy_targets, prepare
 
 
 class ArticleMetadataTests(unittest.TestCase):
-    def fixture(self, root):
-        folder = Path(root) / "MSC-TEST-P01"
-        folder.mkdir()
+    def fixture(self, root, ident="MSC-TEST-P01"):
+        folder = Path(root) / "manuscripts" / ident
+        folder.mkdir(parents=True)
         paper = {"id": folder.name, "title": "Badanie", "schema_version": 3,
-                 "study_plan": "manuscripts/MSC-TEST-P01/study.md",
+                 "study_plan": f"manuscripts/{ident}/study.md",
                  "publication_stage": "concept", "doi": None, "dependencies": {"tools": []},
                  "stage_evidence": None}
         study = {"paper_id": folder.name, "hypotheses": [], "research_question": None,
@@ -77,6 +77,58 @@ class ArticleMetadataTests(unittest.TestCase):
                 prepare(folder)
             self.assertFalse((folder / "article.yaml").exists())
 
+    def test_rebind_only_local_active_paths_and_markdown_links(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder, paper, _, _ = self.fixture(root)
+            other, _, _, _ = self.fixture(root, "MSC-TEST-P02")
+            local = "manuscripts/MSC-TEST-P01/study.md"
+            shared = "manuscripts/MSC-TEST-P02/study.yaml"
+            historical = "https://github.com/example/arc/blob/abc123/manuscripts/MSC-TEST-P01/study.md"
+            paper["dependencies"] = {
+                "tools": [{"ref": "T", "contract_path": local, "notes": historical}],
+                "equipment": [{"ref": "E", "contract_path": shared}],
+                "datasets": [{"ref": "D", "contract_path": "external/study.md"}],
+            }
+            paper["stage_evidence"] = {"reference": historical, "note": local}
+            (folder / "paper.json").write_text(json.dumps(paper))
+            old = ("[local](study.md#method) and [shared](../MSC-TEST-P02/study.yaml)\n"
+                   f"[history]({historical}) and [external](../../external/study.md)\n"
+                   "`[example](study.md)`\n```md\n[example](study.md)\n```\n"
+                   "[ref]: <study.yaml>\n"
+                   "Historical text: ROADMAP.md and study.md.\n")
+            expected = old.replace("[local](study.md#method)", "[local](article.yaml)").replace(
+                "[shared](../MSC-TEST-P02/study.yaml)", "[shared](../MSC-TEST-P02/article.yaml)"
+            ).replace("[ref]: <study.yaml>", "[ref]: <article.yaml>")
+            (folder / "README.md").write_text(old)
+            redirects = legacy_targets(root, [folder, other])
+            data, paths = prepare(folder, root=root, redirects=redirects)
+            normalized = paper_record(data)
+            self.assertEqual(normalized["dependencies"]["tools"][0]["contract_path"],
+                             local.replace("study.md", "article.yaml"))
+            self.assertEqual(normalized["dependencies"]["tools"][0]["notes"], historical)
+            self.assertEqual(normalized["dependencies"]["equipment"][0]["contract_path"],
+                             shared.replace("study.yaml", "article.yaml"))
+            self.assertEqual(normalized["dependencies"]["datasets"][0]["contract_path"],
+                             "external/study.md")
+            self.assertEqual(normalized["stage_evidence"], paper["stage_evidence"])
+            self.assertEqual(document(data, "README.md"), expected)
+            apply(folder, data, paths, False)
+            self.assertEqual(data, prepare(folder, compare_existing=True, root=root,
+                                           redirects=redirects)[0])
+            apply(folder, data, paths, True)
+            self.assertEqual(data, load_article(folder))
+            self.assertFalse((folder / "study.md").exists())
+
+    def test_same_basename_unrelated_study_plan_is_not_rewritten(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, paper, _, _ = self.fixture(tmp)
+            paper["study_plan"] = "elsewhere/study.md"
+            (folder / "paper.json").write_text(json.dumps(paper))
+            self.assertEqual(paper["study_plan"], paper_record(prepare(folder)[0])["study_plan"])
+
     def test_v3_registry_projection_checked_before_migration(self):
         import json
         import subprocess
@@ -84,7 +136,7 @@ class ArticleMetadataTests(unittest.TestCase):
             root = Path(tmp)
             (root / "manuscripts").mkdir()
             (root / "config").mkdir()
-            folder, paper, _, _ = self.fixture(root / "manuscripts")
+            folder, paper, _, _ = self.fixture(root)
             (root / "program.json").write_text('{"schema_version":3}')
             row = {key: value for key, value in paper.items()
                    if key not in {"schema_version", "dependencies"}}
@@ -92,6 +144,9 @@ class ArticleMetadataTests(unittest.TestCase):
             index = root / "config/papers-v2.json"
             index.write_text(json.dumps({"schema_version": 2, "papers": [row]}))
             script = Path(__file__).resolve().parents[1] / "scripts/migrate_article.py"
+            preview = subprocess.run([sys.executable, str(script), "--root", str(root)],
+                                     capture_output=True, text=True)
+            self.assertNotEqual(0, preview.returncode)
             result = subprocess.run([sys.executable, str(script), "--root", str(root),
                                      "--apply", "--remove-legacy"], capture_output=True, text=True)
             self.assertNotEqual(0, result.returncode)
