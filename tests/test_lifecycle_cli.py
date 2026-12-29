@@ -73,7 +73,7 @@ class ArcCliLifecycleTests(unittest.TestCase):
         self.assertIn("APPLIED", self.manuscript("--apply"))
         self.assertTrue(tex.is_file())
         self.cli("validate_study.py", "--path",
-                 f"manuscripts/{NEW_ID}/study.yaml", "--paper-id", NEW_ID)
+                 f"manuscripts/{NEW_ID}/article.yaml", "--paper-id", NEW_ID)
         self.cli("validate_repository.py", "--phase", "scaffold",
                  "--repo-visibility", "public",
                  "--repo-full-name", "MatPomGit/arc-ai")

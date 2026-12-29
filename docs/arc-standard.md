@@ -1,6 +1,6 @@
 # Wspólny standard dokumentacji ARC
 
-Wersja 1.1.0, 2026-11-30. Źródło kanoniczne: [repo-template-arc](https://github.com/MatPomGit/repo-template-arc). Kopie lokalne tego dokumentu, config/arc-standard.json, scripts/validate_arc_standard.py i tests/test_arc_standard.py synchronizuje się w jednym PR na repozytorium po zmianie wersji standardu.
+Wersja 2.0.0, 2026-12-29. Źródło kanoniczne: [repo-template-arc](https://github.com/MatPomGit/repo-template-arc). Kopie lokalne tego dokumentu, config/arc-standard.json, scripts/validate_arc_standard.py, scripts/article_metadata.py, scripts/migrate_article.py oraz odpowiednie testy synchronizuje się w jednym PR na repozytorium po zmianie wersji standardu.
 
 ## Dokumentacja
 
@@ -8,13 +8,22 @@ Jedno źródło prawdy dla każdego faktu. README jest skierowany do czytelnika 
 
 ## Pakiet manuskryptu
 
-Nowa własna praca ma jeden globalny identyfikator MSC, jedno repozytorium kanoniczne oraz main.tex, README.md, references.bib, study.md, study.yaml, journal-targets.md i CHANGELOG.md; przy schemacie v3 także paper.json. Katalogi sections/, figures/, tables/, protocol/, analysis/, tests/ i results/ tworzy się, gdy są potrzebne. Pliki study.md i study.yaml mają odpowiednio rolę opisu dla człowieka i formalnego planu; nie utrzymywać dwóch sprzecznych definicji. Właściciela naukowego Mateusz Pomianek należy jawnie wskazać w nowych własnych pracach; potwierdzonych autorów i współautorów zapisywać zgodnie z wkładem, bez przypisywania autorstwa prac zewnętrznych. Schemat v3 i statusy dowodów pozostają obowiązujące.
+Każdy lokalny MSC ma jedno kanoniczne `article.yaml` (schemat 1), `main.tex` i `references.bib`. Nie utrzymywać osobnych paper.json, study.yaml, study.md, README.md, ROADMAP.md, journal-targets.md, CHANGELOG.md, TODO.md i RESULTS_PLAN.md po zakończeniu migracji. Katalogi nadal powstają tylko dla istniejących artefaktów: sections/, figures/, tables/, protocol/, analysis/, tests/, results/. Zachować źródła, licencje, rzeczywiste protokoły, dowody, dane i kod. Właściciela naukowego i autorów podawać zgodnie z potwierdzonym wkładem.
 
-## Plan wykonawczy manuskryptu
+| Sekcja | Zawartość kanoniczna |
+| --- | --- |
+| metadata | ID, tytuł, obszar, właściciel, stan badań, ścieżka manuskryptu |
+| overview | Zwięzły opis projektu |
+| study.formal / study.description | Pytanie, hipotezy, projekt, estymand, analiza oraz opis metodologiczny |
+| dependencies | Zależności i statusy ich weryfikacji |
+| roadmap.plan / todo / results_plan | Plan wykonawczy, zadania, zależności, następny krok i pomocnicze ustalenia |
+| publication.record / strategy | Etap i źródła, czasopisma, wymagania, koszty, status zgłoszenia |
+| evidence | Stan dowodów, zamrożenia i statusu publikacji |
+| history | Istotne wersje i decyzje naukowe; historia Git dokumentuje drobne zmiany |
 
-Każda lokalna praca MSC ma kanoniczny plan wykonawczy: domyślnie ROADMAP.md, alternatywnie istniejący niepusty plik Markdown w pakiecie wskazany w jednowierszowym ROADMAP.md w postaci `Plan: [kanoniczny plan](ścieżka.md)`. Odsyłacz nie powiela treści. Plan identyfikuje indywidualne zadania, zależności, statusy, mierzalne rezultaty, kryteria odbioru, dowody i następny dopuszczalny krok; odsyła do istniejących Issues zamiast powielać kolejkę. Dla IDEA/HOLD stosować GO/NO-GO i zachować wymagane zgody. Nie wymuszać pełnego cyklu empirycznego dla prac teoretycznych lub technicznych. Plan zewnętrznego MSC pozostaje u właściciela; lokalny indeks nie jest pakietem manuskryptu.
+Plan może zawierać Markdown jako wielowierszową wartość YAML, aby zachować szczegółowe kryteria odbioru i dowody bez narzucania jednego typu badania. Nie utrzymywać drugiej listy statusów. Odsyłacze do protokołów pozostają odsyłaczami, nie kopiami. Każde zadanie ma ID, zależności, status, rezultat, kryterium, dowód oraz następny dopuszczalny krok. Nie utożsamiać planu z wykonaniem badania.
 
-Walidator offline sprawdza obecność niepustego planu lub poprawność lokalnego odsyłacza, nie potwierdza jakości naukowej ani statusu zadań w GitHub. Odsyłacz musi wskazywać zwykły niepusty plik Markdown wewnątrz tego samego pakietu, bez symlinków i kolejnych odsyłaczy. Plan oparty na Issues może zawierać ich zweryfikowane odnośniki i lokalny punkt wznowienia. Przy migracji zachować udokumentowane zastane wyjątki per ścieżka; brak ROADMAP.md można wpisać tylko dla faktycznie istniejącego historycznego pakietu, z usunięciem wyjątku po uzupełnieniu. W trybie strict wyjątki nie obowiązują. Nie propagować nowej wersji do innych ARC bez ich lokalnej rekonsyliacji.
+Odczyt przez `article_metadata.py`: `read_paper`, `read_study`, `read_document` zwracają projekcje w pamięci, z obsługą zastanej struktury podczas migracji. Nie zapisywać projekcji jako kolejnych plików w pakiecie. Rejestr programu v2 może zachować sprawdzaną projekcję indeksu do chwili migracji do v3; odmienny rekord jest błędem, nie drugim źródłem prawdy. Nie zmieniono naukowego schematu v3 ani statusów dowodów.
 
 ## Redakcja naukowa
 
@@ -22,4 +31,9 @@ Stosować APA 7 jako domyślny styl cytowań i bibliografii, chyba że udokument
 
 ## Walidacja i migracja
 
-python scripts/validate_arc_standard.py kontroluje strukturę i wspólne budżety offline. Opcja --report pokazuje istniejące braki, --strict wymaga pełnej struktury także dla historycznych prac. W CI test regresji blokuje nowe braki, a config/arc-standard-legacy.json zawiera wyłącznie zastane wyjątki per ścieżka; po uzupełnieniu pliku usuwa się jego wyjątek. Nie dodawać wyjątków dla nowych prac ani nie podnosić statusu naukowego na podstawie obecności plików. Nie zastępować historycznych źródeł lub zamrożonych protokołów. Kompilację LaTeX i walidację Pages utrzymywać jako odrębne kontrole; publikacja i zgłoszenie artykułu wymagają osobnej zgody. Zachować bezpieczeństwo i zero-spend; nie wykonywać niezaufanego kodu na stałym runnerze. Limit WIP wynosi 4 PR i 4 aktywne gałęzie na każde ARC niezależnie, bez sumowania portfela.
+1. Zidentyfikować wszystkie odbiorniki starych nazw: skrypty, walidatory, katalog, Autopilot, dashboard, AutoCzat i odwołania. Najpierw wdrożyć odczyt zgodny ze starym i nowym formatem; nie zmieniać aktywnych, przypiętych pakietów wykonawczych.
+2. `python scripts/migrate_article.py --root .` wykonuje próbę bez zapisu. Sprawdza zgodność kluczy, pełną projekcję danych i zachowanie wszystkich treści Markdown. Nie rozstrzyga automatycznie rozbieżności merytorycznych.
+3. `--apply` zapisuje article.yaml z pełnym odczytem kontrolnym, pozostawiając stare źródła do odbioru. `--apply --remove-legacy` dopiero po migracji konsumentów i sprawdzeniu linków; usuwa wyłącznie dziewięć uprzednio wskazanych plików. Jeśli istniejący article.yaml i stare treści różnią się, przerwać usuwanie i uzgodnić dane. Zachować historię Git.
+4. `python scripts/validate_arc_standard.py --strict --report` wymaga pojedynczego article.yaml oraz braku dokumentów legacy; zwykły odczyt obsługuje przejściowo pakiety 1.x. Nie dodawać nowych pakietów w starym formacie. Zweryfikować schematy, katalogi, testy i CI przed scaleniem każdego repozytorium.
+
+Nie zastępować zamrożonych protokołów, nie podnosić statusów naukowych. Kompilację LaTeX i walidację Pages utrzymywać jako odrębne kontrole; publikacja i zgłoszenie artykułu wymagają osobnej zgody. Zachować zero-spend i limit 4 PR / 4 gałęzie na każde ARC.

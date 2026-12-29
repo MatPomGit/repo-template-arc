@@ -7,7 +7,7 @@
 `python -m unittest discover -s tests -p 'test_lifecycle_cli.py' -v` uruchamia realne polecenia w tymczasowej kopii szablonu, bez sieci, publikacji, danych uczestników ani działań na repozytoriach produkcyjnych. Kontroluje:
 
 - `init_arc.py` i `new_manuscript.py`: domyślny dry-run bez zmian oraz jawny `--apply`.
-- Walidację nowego ARC, `study.yaml`, autorstwa i zarejestrowanego lokalnego MSC.
+- Walidację nowego ARC, `article.yaml (projekcja planu)`, autorstwa i zarejestrowanego lokalnego MSC.
 - Publiczny i prywatny wariant repozytorium oraz brak niezatwierdzonych artykułów w `site/`.
 - Powtarzalność generatora katalogu, ponowne uruchomienie generatora, blokadę ponownej inicjalizacji.
 - Odrzucanie niekompletnych rejestrów, które jedynie deklarują `schema_version: 2`; brak fałszywego `ALREADY_V2`.

@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "date": "2026-11-30",
+  "version": "2.0.0",
+  "date": "2026-12-29",
   "root_limits": {
     "README.md": 8000,
     "AGENTS.md": 12000,
@@ -25,6 +25,12 @@
   "page_limit": 6000,
   "generated_articles_limit": 100000,
   "package_files": [
+    "article.yaml",
+    "main.tex",
+    "references.bib"
+  ],
+  "v3_files": [],
+  "legacy_package_files": [
     "README.md",
     "main.tex",
     "references.bib",
@@ -34,7 +40,7 @@
     "CHANGELOG.md",
     "ROADMAP.md"
   ],
-  "v3_files": [
+  "legacy_v3_files": [
     "paper.json"
   ]
 }

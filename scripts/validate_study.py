@@ -31,7 +31,11 @@ def validate_study(root: Path, relative: str, expected_id: str) -> list[str]:
     try:
         if path.stat().st_size > 131072 or schema_path.stat().st_size > 131072:
             return ["STUDY_TOO_LARGE: " + relative]
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if path.name == "article.yaml":
+            from article_metadata import load_article, study_record
+            data = study_record(load_article(path.parent))
+        else:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
     except (OSError, ValueError, UnicodeError, yaml.YAMLError, SchemaError) as exc:

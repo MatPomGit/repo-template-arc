@@ -5,7 +5,7 @@ Program ARC uruchamia izolowany workflow GitHub-hosted dla publicznych repozytor
 Wymagany wynik techniczny przed merge:
 - arc-program-contract: PASS, zerowe findings, kontrola widoczności repozytorium;
 - walidacja katalogu pages, dokumentacji, SHA oraz deterministyczności;
-- testy E2E generatorów, walidacja study.yaml i schematów, kontrola testów negatywnych;
+- testy E2E generatorów, walidacja article.yaml (projekcja planu) i schematów, kontrola testów negatywnych;
 - kompilacja wygenerowanego `main.tex` przez `latexmk` na izolowanym runnerze;
 - MkDocs build --strict i audyt całego HTML.
 
@@ -13,4 +13,4 @@ Przed merge sprawdź pozytywny wynik CI, diff i bezpieczeństwo finalnego exact 
 
 Samo scalenie PR nie upoważnia do publikacji GitHub Pages, artykułów, wyników eksperymentalnych, archiwum danych ani Release. Publikacja pozostaje osobnym zadaniem z kontrolą uprawnień i zakresu ujawnienia. Nie uruchamia się niezaufanego kodu na stałym runnerze HomeServer.
 
-E4.0 B1: walidator `study.yaml` odrzuca dowiązania w każdym komponencie ścieżki, a ponowne użycie generatora wymaga zgodności rejestru i planu. Zapis wieloplikowy jest odwracalny przy zwykłych błędach procesu z jawnym `ROLLBACK_INCOMPLETE` przy nieudanym przywróceniu; **nie** stanowi transakcji atomowej względem awarii zasilania ani równoległych zmian innych procesów.
+E4.0 B1: walidator `article.yaml (projekcja planu)` odrzuca dowiązania w każdym komponencie ścieżki, a ponowne użycie generatora wymaga zgodności rejestru i planu. Zapis wieloplikowy jest odwracalny przy zwykłych błędach procesu z jawnym `ROLLBACK_INCOMPLETE` przy nieudanym przywróceniu; **nie** stanowi transakcji atomowej względem awarii zasilania ani równoległych zmian innych procesów.

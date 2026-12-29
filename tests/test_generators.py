@@ -67,7 +67,7 @@ class GeneratorTests(unittest.TestCase):
         self.init()
         self.new()
         self.assertEqual([],validate(self.root))
-        path="manuscripts/MSC-ADHD-P01/study.yaml"
+        path="manuscripts/MSC-ADHD-P01/article.yaml"
         self.assertEqual([],validate_study(self.root,path,"MSC-ADHD-P01"))
         papers=json.loads((self.root/"docs/metadata/papers.json").read_text())["papers"]
         self.assertEqual(len(papers),1)
@@ -106,14 +106,14 @@ class GeneratorTests(unittest.TestCase):
     def test_study_paper_id_mismatch_and_frozen_protocol(self):
         self.init()
         self.new()
-        path=self.root/"manuscripts/MSC-ADHD-P01/study.yaml"
+        path=self.root/"manuscripts/MSC-ADHD-P01/article.yaml"
         txt=path.read_text()
-        path.write_text(txt.replace("MSC-ADHD-P01","MSC-OTHER-P01"))
-        self.assertTrue(any("STUDY_WRONG_ID" in x for x in validate_study(
-            self.root,"manuscripts/MSC-ADHD-P01/study.yaml","MSC-ADHD-P01")))
+        path.write_text(txt.replace("paper_id: MSC-ADHD-P01","paper_id: MSC-OTHER-P01"))
+        self.assertTrue(any("STUDY_INVALID_FORMAT" in x for x in validate_study(
+            self.root,"manuscripts/MSC-ADHD-P01/article.yaml","MSC-ADHD-P01")))
         path.write_text(txt.replace("protocol_frozen: false","protocol_frozen: true"))
         self.assertTrue(any("STUDY_FROZEN_MISSING_QUESTION" in x for x in validate_study(
-            self.root,"manuscripts/MSC-ADHD-P01/study.yaml","MSC-ADHD-P01")))
+            self.root,"manuscripts/MSC-ADHD-P01/article.yaml","MSC-ADHD-P01")))
         self.assertTrue(any("STUDY_FROZEN_MISSING_QUESTION" in x for x in validate(self.root)))
 
     def test_legacy_papers_layout(self):
@@ -148,7 +148,7 @@ class GeneratorTests(unittest.TestCase):
         outside=Path(self.tmp.name)/"outside"
         folder.rename(outside)
         folder.symlink_to(outside, target_is_directory=True)
-        rel="manuscripts/MSC-ADHD-P01/study.yaml"
+        rel="manuscripts/MSC-ADHD-P01/article.yaml"
         self.assertTrue(any("STUDY_INVALID_PATH" in e
                             for e in validate_study(self.root,rel,"MSC-ADHD-P01")))
         errors=validate(self.root)
@@ -161,7 +161,7 @@ class GeneratorTests(unittest.TestCase):
         outside=Path(self.tmp.name)/"schema.json"
         schema.rename(outside)
         schema.symlink_to(outside)
-        errors=validate_study(self.root,"manuscripts/MSC-ADHD-P01/study.yaml","MSC-ADHD-P01")
+        errors=validate_study(self.root,"manuscripts/MSC-ADHD-P01/article.yaml","MSC-ADHD-P01")
         self.assertTrue(any("STUDY_INVALID_PATH" in e for e in errors),errors)
 
     def test_existing_manuscript_rejects_mutated_owner_and_null_manuscript(self):
@@ -191,12 +191,12 @@ class GeneratorTests(unittest.TestCase):
     def test_existing_manuscript_rejects_study_and_state_corruption(self):
         self.init()
         self.new()
-        path=self.root/"manuscripts/MSC-ADHD-P01/study.yaml"
+        path=self.root/"manuscripts/MSC-ADHD-P01/article.yaml"
         original=path.read_text()
-        path.write_text(original.replace("study_type: \"empirical\"","study_type: \"simulation\""))
+        path.write_text(original.replace("study_type: empirical","study_type: simulation"))
         with self.assertRaisesRegex(ValueError,"already in use"):
             self.new()
-        path.write_text(original.replace("paper_id: \"MSC-ADHD-P01\"","paper_id: \"MSC-OTHER-P01\""))
+        path.write_text(original.replace("paper_id: MSC-ADHD-P01","paper_id: MSC-OTHER-P01"))
         with self.assertRaisesRegex(ValueError,"already in use"):
             self.new()
         path.write_text(original)
