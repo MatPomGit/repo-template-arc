@@ -112,11 +112,19 @@ def main() -> int:
     root = args.root.resolve()
     folders = sorted(set(root.glob("manuscripts/MSC-*")) | set(root.glob("papers/*/MSC-*")))
     registry = {}
-    if (root / "program.json").is_file() and json.loads((root / "program.json").read_text()).get("schema_version") == 2:
-        from _registry_layout import registry_path
-        registry_file = registry_path(root, "papers")
-        registry_data = json.loads(registry_file.read_text(encoding="utf-8"))
-        registry = {row["id"]: row for row in registry_data["papers"]}
+    schema = json.loads((root / "program.json").read_text()).get("schema_version") if (root / "program.json").is_file() else None
+    if schema in (2, 3):
+        candidates_registry = [root / rel for rel in
+                               ("config/papers-v2.json", "docs/metadata/papers.json", "portfolio/papers.json")
+                               if (root / rel).is_file()]
+        if len(candidates_registry) > 1:
+            raise ValueError("Ambiguous paper registry")
+        if candidates_registry:
+            registry_file = candidates_registry[0]
+            registry_data = json.loads(read_text(registry_file))
+            registry = {row["id"]: row for row in registry_data["papers"]}
+            if len(registry) != len(registry_data["papers"]):
+                raise ValueError("Duplicate registry IDs")
     candidates = []
     for folder in folders:
         existing = (folder / NAME).exists() or (folder / NAME).is_symlink()
@@ -129,15 +137,28 @@ def main() -> int:
     print(f"{'APPLY' if args.apply else 'DRY_RUN'}: {len(candidates)} articles, "
           f"{sum(len(paths) for _, _, paths in candidates)} legacy files")
     if args.apply:
+        # Plan registry projection before writing any file; do not silently
+        # replace a scientific disagreement between index and article.
+        if registry:
+            for folder, data, _ in candidates:
+                if folder.name in registry:
+                    old = registry[folder.name]
+                    record = paper_record(data)
+                    new = dict(old)
+                    for key, value in old.items():
+                        observed = record.get(key)
+                        if key == "study_plan" and isinstance(value, str) and Path(value).name in LEGACY_FILES:
+                            value = Path(value).with_name(NAME).as_posix()
+                        if observed != value:
+                            raise ValueError(f"Registry/article mismatch: {folder.name}/{key}")
+                        new[key] = value
+                    registry[folder.name] = new
+            registry_data["papers"] = sorted(registry.values(), key=lambda row: row["id"])
         # No legacy deletion until every article was written and read back.
         for folder, data, paths in candidates:
             apply(folder, data, paths, False)
         if registry:
             from _generator_io import write_batch
-            for folder, data, _ in candidates:
-                if folder.name in registry:
-                    registry[folder.name] = paper_record(data)
-            registry_data["papers"] = sorted(registry.values(), key=lambda row: row["id"])
             write_batch(root, {registry_file: json.dumps(registry_data, ensure_ascii=False, indent=2) + "\n"})
         if args.remove_legacy:
             for folder, data, paths in candidates:

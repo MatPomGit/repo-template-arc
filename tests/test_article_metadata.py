@@ -76,3 +76,32 @@ class ArticleMetadataTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare(folder)
             self.assertFalse((folder / "article.yaml").exists())
+
+    def test_v3_registry_projection_checked_before_migration(self):
+        import json
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "manuscripts").mkdir()
+            (root / "config").mkdir()
+            folder, paper, _, _ = self.fixture(root / "manuscripts")
+            (root / "program.json").write_text('{"schema_version":3}')
+            row = {key: value for key, value in paper.items()
+                   if key not in {"schema_version", "dependencies"}}
+            row["title"] = "Divergent index"
+            index = root / "config/papers-v2.json"
+            index.write_text(json.dumps({"schema_version": 2, "papers": [row]}))
+            script = Path(__file__).resolve().parents[1] / "scripts/migrate_article.py"
+            result = subprocess.run([sys.executable, str(script), "--root", str(root),
+                                     "--apply", "--remove-legacy"], capture_output=True, text=True)
+            self.assertNotEqual(0, result.returncode)
+            self.assertFalse((folder / "article.yaml").exists())
+            self.assertTrue((folder / "paper.json").exists())
+            row["title"] = paper["title"]
+            index.write_text(json.dumps({"schema_version": 2, "papers": [row]}))
+            result = subprocess.run([sys.executable, str(script), "--root", str(root),
+                                     "--apply", "--remove-legacy"], capture_output=True, text=True)
+            self.assertEqual(0, result.returncode, result.stderr)
+            actual = json.loads(index.read_text())["papers"][0]
+            self.assertEqual("manuscripts/MSC-TEST-P01/article.yaml", actual["study_plan"])
+            self.assertEqual(2, json.loads(index.read_text())["schema_version"])
