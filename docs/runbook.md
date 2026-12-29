@@ -11,6 +11,12 @@
 
 **NOT_RUN** oznacza brak testu; wynik statyczny nie jest dowodem dostępu do prywatnych repozytoriów, reprodukcji ani poprawnego renderu Pages. Źródła: [REPRODUCIBILITY.md](../REPRODUCIBILITY.md), [submoduły](submodules.md), [polityka Pages](pages.md).
 
+## Lokalne pliki PDF
+
+Program zawierający lokalne manuskrypty udostępnia w katalogu głównym `build-pdfs.bat`. Uruchom go w Windows bezpośrednio lub z PowerShell poleceniem `.\build-pdfs.bat`. Skrypt przechodzi do katalogu repozytorium (także ze spacjami w ścieżce), wybiera Python 3 i wywołuje istniejący kompilator programu. Kompilator sprawdza wymagane narzędzia TeX, buduje w izolacji oraz zwraca niezerowy kod przy błędzie.
+
+Kompilacja odbywa się w nowym podkatalogu ignorowanego `build/`. Po zweryfikowaniu każdego PDF skrypt przenosi go do katalogu danego lokalnego manuskryptu jako `<MSC-ID>.pdf`, zastępując poprzedni plik atomowo. Nieudana kompilacja nie zmienia poprzedniego PDF i nie blokuje budowania innych artykułów; końcowy kod jest niezerowy. Nie nadpisuj odrębnych wersji wydawniczych, manuskryptów zewnętrznych ani nie wykonuj automatycznego commitu, push lub publikacji. Każdy `article.yaml` pozostaje kanonicznym źródłem stanu naukowego; udane zbudowanie PDF nie zmienia statusu badania ani publikacji. Pusty szablon nie ma własnego kompilatora ani manuskryptów, więc nie wymaga pozornego launchera.
+
 ## Bramka ochrony gałęzi `main`
 
 Przed scaleniem zmian R2/R3 właściciel administracyjny GitHub powinien włączyć w rulesecie docelowej gałęzi: **Require a pull request before merging**, niezależną recenzję zgodną z rolami oraz **Require status checks to pass** dla joba `offline-arc-validation` (workflow `ARC research contract`). Należy zweryfikować źródło GitHub App i identyfikator statusu przed zapisaniem wymaganej kontroli. Stały bypass administratora należy wyłączyć albo ograniczyć do jawnej, audytowanej sytuacji awaryjnej. Dodatkowo nie wolno wykonywać push bezpośrednio do `main`.
