@@ -155,8 +155,14 @@ def prepare(folder: Path, v2_record: dict | None = None, *, compare_existing: bo
     # Verify the serialized JSON-compatible YAML, not merely in-memory structure.
     restored = parse(dumps(data))
     validate(restored, folder.name)
-    if compare_existing and load_article(folder) != restored:
-        raise ValueError("Legacy and article.yaml differ; reconcile before removing old files")
+    if compare_existing:
+        existing = load_article(folder)
+        if "completion_percent" in existing["metadata"]:
+            restored["metadata"]["completion_percent"] = existing["metadata"]["completion_percent"]
+        else:
+            restored["metadata"].pop("completion_percent", None)
+        if existing != restored:
+            raise ValueError("Legacy and article.yaml differ; reconcile before removing old files")
     if paper_record(restored) != record or study_record(restored) != study:
         raise ValueError("Structured metadata round-trip mismatch")
     for name, value in documents.items():

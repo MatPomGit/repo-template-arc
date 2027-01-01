@@ -95,6 +95,7 @@ def assemble(paper: dict, study: dict, documents: dict[str, str], *,
     """Combine the old documents without guessing a finding, status or consent."""
     metadata = {k: v for k, v in paper.items()
                 if k not in PUBLICATION_FIELDS | {"dependencies", "stage_evidence"}}
+    metadata.setdefault("completion_percent", None)
     formal = {k: v for k, v in study.items() if k != "evidence"}
     data = {
         "schema_version": SCHEMA_VERSION,
@@ -118,6 +119,7 @@ def assemble(paper: dict, study: dict, documents: dict[str, str], *,
 
 def paper_record(data: dict) -> dict:
     result = {**data["metadata"], **data["publication"]["record"]}
+    result.pop("completion_percent", None)
     if data["dependencies"] is not None:
         result["dependencies"] = data["dependencies"]
     if data["evidence"]["stage_present"]:
@@ -157,6 +159,9 @@ def validate(data: dict, ident: str | None = None) -> None:
     m, s = data["metadata"], data["study"]["formal"]
     if not isinstance(m, dict) or not isinstance(s, dict):
         raise ValueError("Invalid metadata or formal study record")
+    completion = m.get("completion_percent")
+    if completion is not None and (type(completion) is not int or not 0 <= completion <= 100):
+        raise ValueError("Invalid completion_percent: expected integer 0..100 or null")
     article = m.get("id")
     if not isinstance(article, str) or not ID.fullmatch(article):
         raise ValueError("Invalid article ID")

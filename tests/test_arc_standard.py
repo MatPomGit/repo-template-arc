@@ -23,7 +23,7 @@ class CommonStandardTests(unittest.TestCase):
             (root / "config").mkdir()
             for filename in ("arc-standard.json", "documentation-policy.json", "pages-policy.json"):
                 (root / "config" / filename).write_bytes((ROOT / "config" / filename).read_bytes())
-            (root / "config/arc-standard-legacy.json").write_text(json.dumps({"standard_version": "2.0.0", "missing": {}}))
+            (root / "config/arc-standard-legacy.json").write_text(json.dumps({"standard_version": "2.1.0", "missing": {}}))
             (root / "program.json").write_text('{"schema_version": 3}')
             (root / "manuscripts/MSC-TEST-P01").mkdir(parents=True)
             errors, _ = validator.audit(root, strict=True)
