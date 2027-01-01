@@ -30,6 +30,40 @@ class ArticleMetadataTests(unittest.TestCase):
         (folder / "protocol.md").write_text("Frozen protocol")
         return folder, paper, study, docs
 
+    def test_completion_percent_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, paper, _, _ = self.fixture(tmp)
+            data, _ = prepare(folder)
+            self.assertIsNone(data["metadata"]["completion_percent"])
+            expected = paper_record(data)
+            for value in (None, 0, 35, 100):
+                data["metadata"]["completion_percent"] = value
+                self.assertEqual(expected, paper_record(data))
+                (folder / "article.yaml").write_text(dumps(data), encoding="utf-8")
+                self.assertEqual(data, load_article(folder))
+            for value in (-1, 101, True, 15.0, "35"):
+                data["metadata"]["completion_percent"] = value
+                (folder / "article.yaml").write_text(dumps(data), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "completion_percent"):
+                    load_article(folder)
+            data["metadata"].pop("completion_percent")
+            (folder / "article.yaml").write_text(dumps(data), encoding="utf-8")
+            self.assertEqual(data, load_article(folder))
+
+    def test_completion_percent_survives_legacy_cleanup(self):
+        for value in (None, 35):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                folder, _, _, _ = self.fixture(tmp)
+                data, paths = prepare(folder)
+                if value is None:
+                    data["metadata"].pop("completion_percent")
+                else:
+                    data["metadata"]["completion_percent"] = value
+                apply(folder, data, paths, False)
+                self.assertEqual(data, prepare(folder, compare_existing=True)[0])
+                apply(folder, data, paths, True)
+                self.assertEqual(data, load_article(folder))
+
     def test_roundtrip_and_removal(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder, paper, study, docs = self.fixture(tmp)

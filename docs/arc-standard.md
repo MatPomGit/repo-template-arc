@@ -1,6 +1,6 @@
 # Wspólny standard dokumentacji ARC
 
-Wersja 2.0.0, 2026-12-29. Źródło kanoniczne: [repo-template-arc](https://github.com/MatPomGit/repo-template-arc). Kopie lokalne tego dokumentu, config/arc-standard.json, scripts/validate_arc_standard.py, scripts/article_metadata.py, scripts/migrate_article.py oraz odpowiednie testy synchronizuje się w jednym PR na repozytorium po zmianie wersji standardu.
+Wersja 2.1.0, 2027-01-01. Źródło kanoniczne: [repo-template-arc](https://github.com/MatPomGit/repo-template-arc). Kopie lokalne tego dokumentu, config/arc-standard.json, scripts/validate_arc_standard.py, scripts/article_metadata.py, scripts/migrate_article.py oraz odpowiednie testy synchronizuje się w jednym PR na repozytorium po zmianie wersji standardu.
 
 ## Dokumentacja
 
@@ -12,7 +12,7 @@ Każdy lokalny MSC ma jedno kanoniczne `article.yaml` (schemat 1), `main.tex` i 
 
 | Sekcja | Zawartość kanoniczna |
 | --- | --- |
-| metadata | ID, tytuł, obszar, właściciel, stan badań, ścieżka manuskryptu |
+| metadata | ID, tytuł, obszar, właściciel, stan badań, ścieżka manuskryptu, completion_percent |
 | overview | Zwięzły opis projektu |
 | study.formal / study.description | Pytanie, hipotezy, projekt, estymand, analiza oraz opis metodologiczny |
 | dependencies | Zależności i statusy ich weryfikacji |
@@ -24,6 +24,12 @@ Każdy lokalny MSC ma jedno kanoniczne `article.yaml` (schemat 1), `main.tex` i 
 Plan może zawierać Markdown jako wielowierszową wartość YAML, aby zachować szczegółowe kryteria odbioru i dowody bez narzucania jednego typu badania. Nie utrzymywać drugiej listy statusów. Odsyłacze do protokołów pozostają odsyłaczami, nie kopiami. Każde zadanie ma ID, zależności, status, rezultat, kryterium, dowód oraz następny dopuszczalny krok. Nie utożsamiać planu z wykonaniem badania.
 
 Odczyt przez `article_metadata.py`: `read_paper`, `read_study`, `read_document` zwracają projekcje w pamięci, z obsługą zastanej struktury podczas migracji. Nie zapisywać projekcji jako kolejnych plików w pakiecie. Rejestr programu v2 może zachować sprawdzaną projekcję indeksu do chwili migracji do v3; odmienny rekord jest błędem, nie drugim źródłem prawdy. Nie zmieniono naukowego schematu v3 ani statusów dowodów.
+
+## Szacunkowy stopień ukończenia
+
+`metadata.completion_percent` to zaokrąglony, ekspercki szacunek 0–100 (liczba całkowita), aktualizowany po istotnym postępie na podstawie planu, dowodów, manuskryptu i przygotowania zgłoszenia. Nie jest pomiarem, udziałem ukończonych zadań, zgodą na badanie ani deklaracją gotowości. Brak danych do oceny: `null`; odczyt starszych plików bez pola pozostaje zgodny. Migracja z legacy domyślnie zapisuje `null`; projekcja legacy nie zawiera pola.
+
+Orientacyjne poziomy: 0–10 idea; 15–25 pytanie, literatura i projekt; 30–40 wykonalny protokół, narzędzie lub pilotaż; 45–60 zweryfikowany pilotaż lub realizacja głównych analiz; 65–75 końcowe wyniki i ich interpretacja; 80–90 pełny manuskrypt oparty na dowodach i recenzja; 95 pakiet gotowy do zgłoszenia; 100 potwierdzone zgłoszenie, akceptacja lub publikacja (praca autora zakończona). Uwzględniać zakres konkretnego badania; nie utożsamiać próbnych symulacji z badaniem docelowym ani obecności PDF z ukończeniem.
 
 ## Redakcja naukowa
 
