@@ -17,6 +17,18 @@ Polecenie autora i aktualny AGENTS.md właściciela mają pierwszeństwo. Resear
 
 Odczytaj obowiązkowe instrukcje i stan zgodnie z polityką repozytorium. Dla zadania wczytaj właściwy article.yaml, powiązany fragment manuskryptu, wymagane dowody i komentarze PR. Wyszukuj precyzyjne ścieżki i symbole; nie wklejaj pełnych drzew, PDF, logów kompilacji, surowych danych ani całych rejestrów do modelu, jeśli wystarcza wynik skryptu. Przechowuj pełne logi lokalnie i odczytuj fragment błędu wraz z kontekstem. Nie powtarzaj niezmienionego audytu: aktualność zweryfikuj przez SHA, manifest i zakres poprzedniego testu.
 
+### Adaptacyjny budżet kontekstu
+
+Jeżeli środowisko ujawnia model, tryb rozumowania lub pozostały kontekst, wykorzystaj tę informację. Skill nie zmienia technicznego okna modelu ani ustawień użytkownika. Nie zgaduj limitu, nie odpytuj narzędzi o niego wielokrotnie. Gdy tryb jest nieznany, wybierz profil według trudności zadania.
+
+| Tryb / profil | Orientacyjny kontekst dodatkowy na iterację | Materiały |
+| --- | ---: | --- |
+| Instant / low / proste | 2–6 tys. tokenów | Wybrany fragment, zmiana, krótki wynik testu |
+| Medium / standardowe | 6–16 tys. tokenów | Istotne sekcje, plan, zależności i testy |
+| High / xhigh / złożone | 16–32 tys. tokenów, więcej tylko przy uzasadnionej potrzebie | Pełny zakres dowodów, metody, źródła i porównania |
+
+To miękkie cele ilości dodatkowo odczytanej treści, nie gwarantowane limity modelu ani rozliczeń. Obowiązkowe instrukcje i dowody zawsze mają pierwszeństwo. Zacznij od najwęższego profilu wystarczającego dla zadania, rozszerzaj tylko po wykryciu konkretnej luki. Przy znanej pojemności zostaw zapas na rozumowanie, odpowiedź i wyniki narzędzi. Przy zbliżaniu się do limitu zakończ spójny krok, zapisz punkt wznowienia i kontynuuj z aktualnym SHA oraz zwięzłym stanem, bez kopiowania całej historii. Nie usuwaj dowodów ani nie pomijaj recenzji dla zmieszczenia się w budżecie.
+
 Użyj istniejących specjalistycznych skilli tylko tam, gdzie są potrzebne: gh-prepare-research-manuscript (dowody i publikacja), materialy-naukowe (treść), latex-scientific-figures (grafika), humanizer/write-as-mateusz (redakcja), gh-code-review (kod), coordinate-ai-agents (niezależny odbiór lub rzeczywiście rozłączne zadania). Brak skilla nie blokuje równoważnej pracy bezpośredniej.
 
 ## 3. Jedna iteracja, od zadania do dowodu
