@@ -2,6 +2,8 @@
 
 **Zakres:** nadrzędny [AGENTS.md](../AGENTS.md). Procedura nie nadaje dodatkowych uprawnień do hostów, prywatnych repozytoriów, badań i publikacji.
 
+Przy rozwoju pojedynczego manuskryptu użyj [skilla ARC Research](../.agents/skills/arc-research/SKILL.md) (`$arc-research`). Jest to profil wykonania tej procedury w małym kontekście, bez osobnej kolejki, bez zmiany wymaganych testów i bez dodatkowych uprawnień. Skill nie zastępuje instrukcji AGENTS.md ani naukowego `article.yaml`.
+
 ## A. Rozpoznanie i Definition of Ready
 
 Przed rozpoczęciem odczytaj rzeczywisty `main` i SHA, wszystkie PR (również drafty), Issues, lease, `program.json`, `PROJECT_STATE.yaml`, `docs/metadata/*.json`, [ARCHITECTURE](../ARCHITECTURE.md), zależności i istniejące testy. Zidentyfikuj globalne ID MSC, kanoniczne repozytorium i tryb `local`/`external` oraz ewentualny pierwotny projekt. Nie twórz nowego PR, gdy istnieje zadanie o tym samym celu. Przy zmianach rejestru sprawdź, czy nie utrwala on informacji o prywatnych projektach w publicznym repozytorium.
