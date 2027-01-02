@@ -7,10 +7,10 @@ description: Coordinate one bounded ARC manuscript task from article.yaml and ex
 
 ## 1. Wybierz pracę, nie twórz drugiej kolejki
 
-Polecenie autora i aktualny AGENTS.md właściciela mają pierwszeństwo. Research Autopilot pozostaje jedynym kontrolerem kolejki i leasingu; Dot koordynuje, Codex wykonuje złożone zmiany, HomeServer wykonuje deterministyczne obliczenia tylko w dostępnym, zatwierdzonym środowisku. Nie zakładaj dostępu ani nie uruchamiaj płatnych API.
+Polecenie autora i AGENTS.md mają pierwszeństwo. Research Autopilot jest jedynym kontrolerem kolejki i leasingu; Dot koordynuje, Codex wdraża zmiany, HomeServer liczy w zatwierdzonym środowisku. Nie używaj płatnych API.
 
 - W pierwszej kolejności realizuj wskazany artykuł/PR lub już przydzielone zadanie. Sprawdź bieżący SHA, otwarte PR (także draft), zadanie, lease, zależności i prawa; nie powielaj pracy.
-- Przy wyborze z istniejącej kolejki preferuj końcowy pakiet publikacyjny lub najbliższy osiągalny kamień milowy. Następnie badania symulacyjne albo wiarygodne dane wtórne o niskim koszcie, z realnym wkładem naukowym. Priorytet habilitacyjny lub termin autora rozstrzyga remis. Nie wybieraj po samym procencie.
+- W kolejce preferuj pakiet publikacyjny lub najbliższy osiągalny kamień milowy, następnie symulacje albo dane wtórne o niskim koszcie i realnym wkładzie. Uwzględnij priorytet habilitacyjny i termin autora, nie tylko procent.
 - Pracuj w repozytorium kanonicznym, również dla zewnętrznych submodułów. Nie kopiuj metadanych ani źródeł prywatnych. Zachowaj lokalne limity WIP.
 
 ## 2. Minimalny kontekst
@@ -47,4 +47,4 @@ Użyj istniejących specjalistycznych skilli tylko tam, gdzie są potrzebne: gh-
 
 W tym samym PR uaktualnij istniejący roadmap, evidence, publication i historię article.yaml tylko w zakresie faktycznego postępu; metadata.completion_percent zmieniaj po istotnym wyniku. Nie dodawaj nowego schematu ani drugiego TODO. Zapisz krótki punkt wznowienia w istniejącym zadaniu: ID, SHA, wynik, dowód, następna czynność i istotna niewiadoma. Użyj tego zapisu przy kontynuacji; stary kontekst zastępuj nowym stanem.
 
-Preferuj standardową prędkość i najniższy adekwatny poziom rozumowania dla rutynowych zmian; wyższy zostaw na metodologię, trudne regresje i niezależną recenzję. Nie wydawaj dodatkowych środków, nie dubluj przeglądów, nie obniżaj rzetelności w celu oszczędzania tokenów. Raportuj krótko faktyczny rezultat, testy, link do PR oraz kolejny krok. Nie przedstawiaj kompilacji ani merge jako dowodu naukowego.
+Preferuj standardową prędkość i najniższe adekwatne rozumowanie; wyższe zostaw na metodologię, regresje i recenzję. Bez dodatkowych kosztów, duplikacji przeglądów i obniżania rzetelności. Raportuj krótko faktyczny rezultat, testy, link do PR oraz kolejny krok. Nie przedstawiaj kompilacji ani merge jako dowodu naukowego.
